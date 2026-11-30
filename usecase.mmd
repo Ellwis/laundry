@@ -1,0 +1,55 @@
+flowchart LR
+    Customer[Customer]
+    Admin[Admin]
+
+    subgraph System[Ready Site Frontend Demo]
+        UC1([Browse landing page])
+        UC2([Select template])
+        UC3([Choose addons])
+        UC4([View calculated price])
+        UC5([Proceed to checkout])
+        UC6([Create order])
+        UC7([View user dashboard])
+        UC8([View my orders])
+        UC9([View order details])
+        UC10([Submit card-to-card receipt])
+        UC11([Edit profile])
+
+        UA1([View admin dashboard])
+        UA2([Manage orders])
+        UA3([View order details (admin)])
+        UA4([Update order status])
+        UA5([Review payments])
+        UA6([Approve or reject receipt])
+        UA7([View users])
+        UA8([View reports])
+    end
+
+    Customer --> UC1
+    Customer --> UC2
+    Customer --> UC3
+    Customer --> UC4
+    Customer --> UC5
+    Customer --> UC6
+    Customer --> UC7
+    Customer --> UC8
+    Customer --> UC9
+    Customer --> UC10
+    Customer --> UC11
+
+    Admin --> UA1
+    Admin --> UA2
+    Admin --> UA3
+    Admin --> UA4
+    Admin --> UA5
+    Admin --> UA6
+    Admin --> UA7
+    Admin --> UA8
+
+    UC2 -. include .-> UC4
+    UC3 -. include .-> UC4
+    UC5 -. include .-> UC6
+    UC8 -. include .-> UC9
+    UA2 -. include .-> UA3
+    UA3 -. include .-> UA4
+    UA5 -. include .-> UA6

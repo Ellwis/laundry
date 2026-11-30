@@ -1,0 +1,61 @@
+@startuml
+actor Customer
+actor Admin
+
+participant "Landing Page" as Landing
+participant "Template Configurator" as Configurator
+participant "Checkout Page" as Checkout
+participant "orderService" as OrderService
+participant "paymentService" as PaymentService
+participant "adminService" as AdminService
+participant "mockStore\n(localStorage)" as MockStore
+participant "User Dashboard" as Dashboard
+participant "Admin Panel" as AdminPanel
+
+Customer -> Landing : Open homepage
+Customer -> Configurator : Select template and addons
+Configurator --> Customer : Show calculated price
+
+Customer -> Checkout : Proceed to checkout
+Customer -> OrderService : createOrder(...)
+OrderService -> MockStore : createOrder(...)
+MockStore --> OrderService : orderId, paymentId, status
+OrderService --> Customer : Order created
+
+Customer -> Dashboard : Open order details
+Dashboard -> PaymentService : getCardToCardInstructions()
+PaymentService -> MockStore : getCardToCardInstructions()
+MockStore --> PaymentService : bank/card info
+PaymentService --> Dashboard : instructions
+
+Customer -> PaymentService : submitCardToCardReceipt(paymentId, data)
+PaymentService -> MockStore : submitCardReceipt(paymentId, data)
+MockStore --> PaymentService : payment updated to AWAITING_REVIEW
+PaymentService --> Customer : Receipt submitted
+
+Admin -> AdminPanel : Open payments/orders
+AdminPanel -> AdminService : getPaymentsForReview()
+AdminService -> MockStore : getAdminPayments()
+MockStore --> AdminService : pending payments
+AdminService --> AdminPanel : payment list
+
+Admin -> AdminService : reviewPayment(paymentId, APPROVE/REJECT)
+AdminService -> MockStore : reviewPayment(...)
+MockStore --> AdminService : payment + order status updated
+AdminService --> AdminPanel : review result
+
+Admin -> AdminService : updateOrderStatus(orderId, status)
+AdminService -> MockStore : updateOrderStatus(...)
+MockStore --> AdminService : order history updated
+AdminService --> AdminPanel : status saved
+
+Customer -> Dashboard : Refresh dashboard/orders
+Dashboard -> MockStore : getUserDashboardSummary()/getOrder()
+MockStore --> Dashboard : updated order/payment state
+
+note bottom
+Current implementation is frontend-only.
+All business actions go through services into mockStore.
+Auth is disabled, so actor separation is conceptual.
+end note
+@enduml

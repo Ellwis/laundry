@@ -1,0 +1,13 @@
+node_modules
+.next
+.env
+.env.local
+src/generated/prisma
+coverage
+*.log
+.DS_Store
+.idea
+
+# Local SQLite database
+prisma/*.db
+prisma/*.db-journal

@@ -1,0 +1,64 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Customer" as Customer
+actor "Admin" as Admin
+
+rectangle "Ready Site Frontend Demo" {
+  usecase "Browse landing page" as UC1
+  usecase "Select template" as UC2
+  usecase "Choose addons" as UC3
+  usecase "View calculated price" as UC4
+  usecase "Proceed to checkout" as UC5
+  usecase "Create order" as UC6
+  usecase "View user dashboard" as UC7
+  usecase "View my orders" as UC8
+  usecase "View order details" as UC9
+  usecase "Submit card-to-card receipt" as UC10
+  usecase "Edit profile" as UC11
+
+  usecase "View admin dashboard" as UA1
+  usecase "Manage orders" as UA2
+  usecase "View order details (admin)" as UA3
+  usecase "Update order status" as UA4
+  usecase "Review payments" as UA5
+  usecase "Approve or reject receipt" as UA6
+  usecase "View users" as UA7
+  usecase "View reports" as UA8
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+Customer --> UC6
+Customer --> UC7
+Customer --> UC8
+Customer --> UC9
+Customer --> UC10
+Customer --> UC11
+
+Admin --> UA1
+Admin --> UA2
+Admin --> UA3
+Admin --> UA4
+Admin --> UA5
+Admin --> UA6
+Admin --> UA7
+Admin --> UA8
+
+UC2 .> UC4 : <<include>>
+UC3 .> UC4 : <<include>>
+UC5 .> UC6 : <<include>>
+UC8 .> UC9 : <<include>>
+UA2 .> UA3 : <<include>>
+UA3 .> UA4 : <<include>>
+UA5 .> UA6 : <<include>>
+
+note bottom
+Auth is currently disabled in implementation.
+Roles above represent business actors, not enforced access control.
+end note
+@enduml
