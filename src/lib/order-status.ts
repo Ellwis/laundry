@@ -1,4 +1,18 @@
-export type LaundryOrderStatus = 'PENDING' | 'CONFIRMED' | 'PICKED_UP' | 'PROCESSING' | 'READY_FOR_DELIVERY' | 'DELIVERED' | 'CANCELLED';
+const laundryOrderStatuses = [
+  'PENDING',
+  'CONFIRMED',
+  'PICKED_UP',
+  'PROCESSING',
+  'READY_FOR_DELIVERY',
+  'DELIVERED',
+  'CANCELLED',
+] as const;
+
+export type LaundryOrderStatus = (typeof laundryOrderStatuses)[number];
+
+export function isLaundryOrderStatus(status: string): status is LaundryOrderStatus {
+  return laundryOrderStatuses.some((allowedStatus) => allowedStatus === status);
+}
 
 const transitions: Record<LaundryOrderStatus, LaundryOrderStatus[]> = {
   PENDING: ['CONFIRMED', 'CANCELLED'],

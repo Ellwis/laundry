@@ -1,6 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { canTransitionOrderStatus } from '../src/lib/order-status';
+import {
+  canTransitionOrderStatus,
+  isLaundryOrderStatus,
+} from '../src/lib/order-status';
+
+test('recognizes only supported laundry order statuses', () => {
+  assert.equal(isLaundryOrderStatus('PENDING'), true);
+  assert.equal(isLaundryOrderStatus('READY_FOR_DELIVERY'), true);
+  assert.equal(isLaundryOrderStatus('UNKNOWN'), false);
+  assert.equal(isLaundryOrderStatus('IN_PROGRESS'), false);
+});
 
 test('allows the next expected step in the laundry workflow', () => {
   assert.equal(canTransitionOrderStatus('PENDING', 'CONFIRMED'), true);
