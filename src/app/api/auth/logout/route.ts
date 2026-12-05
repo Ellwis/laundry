@@ -1,6 +1,12 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { destroySession } from '@/lib/server/auth';
-export async function POST(request: NextRequest) {
+
+export async function POST() {
   await destroySession();
-  return NextResponse.redirect(new URL('/', request.url));
+
+  const appUrl = process.env.APP_URL || 'http://localhost:3000';
+
+  return NextResponse.redirect(new URL('/', appUrl), {
+    status: 303,
+  });
 }
