@@ -172,10 +172,10 @@ export function OrderBuilder() {
     );
   }
 
-  const groupedServices = Object.keys(categoryMeta)
-    .map((key) => ({
+  const groupedServices = Object.entries(categoryMeta)
+    .map(([key, meta]) => ({
       key,
-      meta: categoryMeta[key],
+      meta,
       items: visibleServices.filter((service) => service.category === key),
     }))
     .filter((group) => group.items.length > 0);
