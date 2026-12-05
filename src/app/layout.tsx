@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { siteConfig } from '@/config/site';
+import 'glisse/styles.css';
 import './globals.css';
+import './theme-blue.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -12,12 +14,27 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', locale: siteConfig.locale, url: '/', siteName: siteConfig.name, title: siteConfig.title, description: siteConfig.description },
+  openGraph: {
+    type: 'website',
+    locale: siteConfig.locale,
+    url: '/',
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+  },
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#147d69' };
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0f172a',
+};
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="fa" dir="rtl"><body>{children}</body></html>;
+  return (
+    <html lang="fa" dir="rtl">
+      <body>{children}</body>
+    </html>
+  );
 }

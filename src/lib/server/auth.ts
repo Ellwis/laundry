@@ -2,7 +2,8 @@ import { createHash, randomBytes } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { prisma } from '@/lib/prisma';
 
-const COOKIE_NAME = process.env.AUTH_COOKIE_NAME ?? 'loven_laundry_session';
+const COOKIE_NAME = process.env.AUTH_COOKIE_NAME ?? 'adrina_laundry_session';
+const LEGACY_COOKIE_NAME = 'loven_laundry_session';
 const SESSION_DAYS = Number(process.env.AUTH_SESSION_DAYS ?? 30);
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
@@ -40,7 +41,11 @@ export async function getSessionUser() {
 
 export async function destroySession() {
   const cookieStore = await cookies();
-  const token = cookieStore.get(COOKIE_NAME)?.value;
-  if (token) await prisma.session.deleteMany({ where: { tokenHash: hashToken(token) } });
+  const tokens = [cookieStore.get(COOKIE_NAME)?.value, cookieStore.get(LEGACY_COOKIE_NAME)?.value]
+    .filter((value): value is string => Boolean(value));
+  if (tokens.length) {
+    await prisma.session.deleteMany({ where: { tokenHash: { in: tokens.map(hashToken) } } });
+  }
   cookieStore.delete(COOKIE_NAME);
+  cookieStore.delete(LEGACY_COOKIE_NAME);
 }

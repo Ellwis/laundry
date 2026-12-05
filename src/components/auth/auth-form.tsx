@@ -22,7 +22,7 @@ export function AuthForm({ mode, nextPath = '/dashboard' }: { mode: Mode; nextPa
     finally { setLoading(false); }
   }
 
-  return <section className="auth-page"><div className="auth-panel"><Link href="/" className="auth-brand">لاون <span>لاندری</span></Link><span className="eyebrow">حساب کاربری لاون لاندری</span><h1>{isRegister ? 'به خانواده لاون خوش آمدی' : 'خوش برگشتی!'}</h1><p>{isRegister ? 'برای ثبت و پیگیری سفارش‌ها، حساب کاربری بساز.' : 'برای مشاهده سفارش‌ها و ادامه مسیر وارد حساب خودت شو.'}</p>
+  return <section className="auth-page"><div className="auth-panel"><Link href="/" className="auth-brand">آدرینا <span>لاندری</span></Link><span className="eyebrow">حساب کاربری آدرینا لاندری</span><h1>{isRegister ? 'به خانواده آدرینا خوش آمدی' : 'خوش برگشتی!'}</h1><p>{isRegister ? 'برای ثبت و پیگیری سفارش‌ها، حساب کاربری بساز.' : 'برای مشاهده سفارش‌ها و ادامه مسیر وارد حساب خودت شو.'}</p>
     <form className="auth-form" onSubmit={submit}>
       {isRegister && <div className="auth-name-row"><label>نام<input required minLength={2} autoComplete="given-name" value={form.firstName} onChange={(e)=>update('firstName',e.target.value)} placeholder="نام"/></label><label>نام خانوادگی<input required minLength={2} autoComplete="family-name" value={form.lastName} onChange={(e)=>update('lastName',e.target.value)} placeholder="نام خانوادگی"/></label></div>}
       <label>شماره موبایل<div className="auth-input"><Smartphone size={18}/><input required dir="ltr" inputMode="numeric" autoComplete="tel" maxLength={11} value={form.phone} onChange={(e)=>update('phone',e.target.value.replace(/\D/g,'').slice(0,11))} placeholder="09123456789"/></div></label>

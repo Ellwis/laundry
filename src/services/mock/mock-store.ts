@@ -30,7 +30,7 @@ const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 const createInitialDatabase = (): MockDatabase => ({
   users: clone(mockUsers),
   orders: clone(mockOrders),
-  currentUserId: DEFAULT_USER_ID,
+  currentUserId: null,
   pendingOtp: null,
 });
 
@@ -49,7 +49,13 @@ const readDatabase = (): MockDatabase => {
   }
 
   try {
-    return JSON.parse(raw) as MockDatabase;
+    const database = JSON.parse(raw) as MockDatabase;
+    // Remove the old automatically signed-in demo account from existing browsers.
+    if (database.currentUserId === DEFAULT_USER_ID) {
+      database.currentUserId = null;
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(database));
+    }
+    return database;
   } catch {
     const reset = createInitialDatabase();
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(reset));
@@ -70,7 +76,9 @@ const mutateDatabase = <T>(mutator: (database: MockDatabase) => T): T => {
 };
 
 const getCurrentUserRecord = (database: MockDatabase): UserProfile | null =>
-  database.users.find((user) => user.id === (database.currentUserId ?? DEFAULT_USER_ID)) ?? null;
+  database.currentUserId
+    ? database.users.find((user) => user.id === database.currentUserId) ?? null
+    : null;
 
 const requireCurrentUser = (database: MockDatabase): UserProfile => {
   const user = getCurrentUserRecord(database);
@@ -207,13 +215,16 @@ export const mockStore = {
 
   logout(): void {
     mutateDatabase((database) => {
-      database.currentUserId = DEFAULT_USER_ID;
+      database.currentUserId = null;
+      database.pendingOtp = null;
     });
   },
 
   getCurrentUser(): AuthUser | null {
     const database = readDatabase();
-    return database.users.find((user) => user.id === (database.currentUserId ?? DEFAULT_USER_ID)) ?? null;
+    return database.currentUserId
+      ? database.users.find((user) => user.id === database.currentUserId) ?? null
+      : null;
   },
 
   getUserDashboardSummary(): { orders: OrderDetails[]; approvedRevenue: number } {
