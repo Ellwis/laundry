@@ -14,22 +14,18 @@ interface Particle {
   size: number;
 }
 
-function drawStar(context: CanvasRenderingContext2D, x: number, y: number, size: number) {
-  const spikes = 5;
-  const step = Math.PI / spikes;
-  let rotation = (Math.PI / 2) * 3;
+function drawBubble(context: CanvasRenderingContext2D, x: number, y: number, radius: number) {
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.fillStyle = 'rgba(80, 160, 255, 0.13)';
+  context.fill();
+  context.lineWidth = 0.8;
+  context.strokeStyle = 'rgba(135, 195, 255, 0.72)';
+  context.stroke();
 
   context.beginPath();
-  context.moveTo(x, y - size);
-
-  for (let index = 0; index < spikes; index += 1) {
-    context.lineTo(x + Math.cos(rotation) * size, y + Math.sin(rotation) * size);
-    rotation += step;
-    context.lineTo(x + Math.cos(rotation) * size * 0.4, y + Math.sin(rotation) * size * 0.4);
-    rotation += step;
-  }
-
-  context.closePath();
+  context.arc(x - radius * 0.3, y - radius * 0.3, radius * 0.2, 0, Math.PI * 2);
+  context.fillStyle = 'rgba(225, 242, 255, 0.8)';
   context.fill();
 }
 
@@ -72,9 +68,8 @@ export function FooterParticles() {
 
     const drawParticles = (animate: boolean) => {
       context.clearRect(0, 0, width, height);
-      context.fillStyle = '#65c9a8';
-      context.shadowColor = '#65c9a8';
-      context.shadowBlur = 9;
+      context.shadowColor = '#60a5fa';
+      context.shadowBlur = 10;
 
       particles.forEach((particle) => {
         if (animate) {
@@ -87,7 +82,7 @@ export function FooterParticles() {
           particle.y = Math.max(0, Math.min(height, particle.y));
         }
 
-        drawStar(context, particle.x, particle.y, particle.size);
+        drawBubble(context, particle.x, particle.y, particle.size);
       });
 
       context.shadowBlur = 0;
