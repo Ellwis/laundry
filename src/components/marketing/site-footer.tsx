@@ -5,6 +5,14 @@ import { siteConfig } from '@/config/site';
 export function SiteFooter() {
   return (
     <footer className="site-footer" id="contact">
+      <div className="footer-spline-background" aria-hidden="true">
+        <iframe
+          src="https://my.spline.design/animatedbackgroundgradientforweb-jvJDeBWjMvShkjPKxPRUswLq"
+          title=""
+          loading="lazy"
+          tabIndex={-1}
+        />
+      </div>
       <div className="container footer-grid">
         <div>
           <Link href="/" className="brand brand-footer">
