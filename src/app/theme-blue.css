@@ -398,3 +398,95 @@ table tbody tr { border-color: #e2eaf5; }
     min-width: 0;
   }
 }
+
+/* Organic, water-drop-like blue glow behind the landing-page hero copy. */
+.hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 50%;
+  translate: 50% -50%;
+  width: min(300px, 90vw);
+  height: 400px;
+  border-radius: 64% 36% 58% 42% / 42% 55% 45% 58%;
+  background: radial-gradient(ellipse at 34% 30%, #93c5fd 0%, #3b82f6 38%, #2563eb 72%, #1d4ed8 100%);
+  filter: blur(38px);
+  opacity: .68;
+  transform-origin: center;
+  animation: adrina-water-drop 13.7s ease-in-out infinite;
+  will-change: transform, border-radius;
+  pointer-events: none;
+}
+
+.hero-copy::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -18px;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, .16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .48),
+    0 12px 32px rgba(30, 64, 175, .045);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
+  pointer-events: none;
+}
+
+.hero-copy > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .hero-copy::after {
+    inset: -12px;
+    border-radius: 22px;
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
+}
+
+@keyframes adrina-water-drop {
+  0% {
+    border-radius: 64% 36% 58% 42% / 42% 55% 45% 58%;
+    transform: translate3d(0, 0, 0) rotate(-8deg) scale(.88, 1.02);
+  }
+  13% {
+    border-radius: 42% 58% 34% 66% / 58% 36% 64% 42%;
+    transform: translate3d(9px, -7px, 0) rotate(13deg) scale(1.08, .91);
+  }
+  29% {
+    border-radius: 71% 29% 62% 38% / 35% 63% 37% 65%;
+    transform: translate3d(-8px, 5px, 0) rotate(31deg) scale(.94, 1.1);
+  }
+  46% {
+    border-radius: 35% 65% 43% 57% / 67% 39% 61% 33%;
+    transform: translate3d(5px, 10px, 0) rotate(4deg) scale(1.12, .94);
+  }
+  63% {
+    border-radius: 58% 42% 72% 28% / 44% 68% 32% 56%;
+    transform: translate3d(-10px, -4px, 0) rotate(-19deg) scale(.9, 1.06);
+  }
+  81% {
+    border-radius: 39% 61% 48% 52% / 56% 31% 69% 44%;
+    transform: translate3d(7px, 6px, 0) rotate(9deg) scale(1.05, .96);
+  }
+  100% {
+    border-radius: 64% 36% 58% 42% / 42% 55% 45% 58%;
+    transform: translate3d(0, 0, 0) rotate(-8deg) scale(.88, 1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy::before {
+    animation: none;
+  }
+}
