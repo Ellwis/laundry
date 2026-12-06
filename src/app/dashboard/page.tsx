@@ -5,16 +5,9 @@ import {SiteHeader} from '@/components/marketing/site-header';
 import {SiteFooter} from '@/components/marketing/site-footer';
 import {getSessionUser} from '@/lib/server/auth';
 import {prisma} from '@/lib/prisma';
+import {getOrderStatusLabel} from '@/lib/order-status-labels';
 
-const statusLabels: Record<string, string> = {
-    PENDING: 'ثبت شده',
-    CONFIRMED: 'تأیید شده',
-    PICKED_UP: 'تحویل به خشکشویی',
-    PROCESSING: 'در حال شست‌وشو',
-    READY_FOR_DELIVERY: 'آماده تحویل',
-    DELIVERED: 'تحویل شده',
-    CANCELLED: 'لغو شده'
-};
+
 const toman = (value: number) => `${new Intl.NumberFormat('fa-IR').format(value)} تومان`;
 export default async function DashboardPage() {
     const user = await getSessionUser();
@@ -63,7 +56,7 @@ export default async function DashboardPage() {
                                 <b>{order.orderNumber}</b><small>{new Date(order.createdAt).toLocaleDateString('fa-IR')}</small>
                             </div>
                             <span
-                                className={`status-pill status-${order.status.toLowerCase()}`}>{statusLabels[order.status] ?? order.status}</span><b>{toman(order.total)}</b>
+                                className={`status-pill status-${order.status.toLowerCase()}`}>{getOrderStatusLabel(order.status)}</span><b>{toman(order.total)}</b>
                         </Link>)}</div>}
                 </section>
             </div>

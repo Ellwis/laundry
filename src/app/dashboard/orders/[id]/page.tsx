@@ -4,20 +4,13 @@ import { ArrowRight } from 'lucide-react';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { SiteFooter } from '@/components/marketing/site-footer';
 import { StatusBadge } from '@/components/dashboard/status-badge';
+import { getOrderStatusLabel } from '@/lib/order-status-labels';
 import { getSessionUser } from '@/lib/server/auth';
 import { prisma } from '@/lib/prisma';
 import { OrderPaymentPanel } from '@/components/payments/order-payment-panel';
 
 const toman = (value: number) => `${new Intl.NumberFormat('fa-IR').format(value)} تومان`;
-const statusLabels: Record<string, string> = {
-  PENDING: 'ثبت شده',
-  CONFIRMED: 'تأیید شده',
-  PICKED_UP: 'تحویل گرفته شده',
-  PROCESSING: 'در حال شست‌وشو',
-  READY_FOR_DELIVERY: 'آماده تحویل',
-  DELIVERED: 'تحویل شده',
-  CANCELLED: 'لغو شده',
-};
+
 
 export default async function CustomerOrderDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await getSessionUser();
@@ -94,7 +87,7 @@ export default async function CustomerOrderDetailsPage({ params }: { params: Pro
             <div className="simple-history">
               {order.statusHistory.map((entry) => <div key={entry.id}>
                 <span>{new Date(entry.createdAt).toLocaleString('fa-IR')}</span>
-                <strong>{statusLabels[entry.to] ?? entry.to}</strong>
+                <strong>{getOrderStatusLabel(entry.to)}</strong>
                 <p>{entry.note ?? 'بدون توضیحات'}</p>
               </div>)}
             </div>

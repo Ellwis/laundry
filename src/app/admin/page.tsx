@@ -4,17 +4,10 @@ import { ArrowLeft, BarChart3, CreditCard, Package, UsersRound } from 'lucide-re
 import {AdminOrderStatus} from '@/components/admin/admin-order-status';
 import {getSessionUser} from '@/lib/server/auth';
 import {prisma} from '@/lib/prisma';
+import {getOrderStatusLabel} from '@/lib/order-status-labels';
 
 export const dynamic = 'force-dynamic';
-const statuses: Record<string, string> = {
-    PENDING: 'ثبت شده',
-    CONFIRMED: 'تأیید شده',
-    PICKED_UP: 'تحویل گرفته شد',
-    PROCESSING: 'در حال شست‌وشو',
-    READY_FOR_DELIVERY: 'آماده تحویل',
-    DELIVERED: 'تحویل شده',
-    CANCELLED: 'لغو شده'
-};
+
 const toman = (n: number) => `${new Intl.NumberFormat('fa-IR').format(n)} تومان`;
 export default async function AdminPage() {
     const user = await getSessionUser();
@@ -53,7 +46,7 @@ export default async function AdminPage() {
                             <b>{order.orderNumber}</b><small>{order.user.firstName} {order.user.lastName} · {order.user.phone}</small><small>{order.items.map(i => `${i.service.name} × ${i.quantity}`).join('، ')}</small>
                         </div>
                         <span
-                            className="status-pill">{statuses[order.status]}</span><b>{toman(order.total)}</b><AdminOrderStatus
+                            className="status-pill">{getOrderStatusLabel(order.status)}</span><b>{toman(order.total)}</b><AdminOrderStatus
                         id={order.id} status={order.status}/></article>)}</div>
                 </section>
             </div>
