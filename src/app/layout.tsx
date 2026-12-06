@@ -7,6 +7,7 @@ import './theme-blue.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  applicationName: 'Adrina',
   title: { default: siteConfig.title, template: `%s | ${siteConfig.name}` },
   description: siteConfig.description,
   keywords: ['خشکشویی آنلاین', 'خشکشویی', 'لباسشویی', 'لکه بری', 'اتوکشی', 'دریافت لباس از منزل'],
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: siteConfig.locale,
     url: '/',
-    siteName: siteConfig.name,
+    siteName: 'Adrina | آدرینا',
     title: siteConfig.title,
     description: siteConfig.description,
   },

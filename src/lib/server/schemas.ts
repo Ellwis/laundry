@@ -11,6 +11,17 @@ export const loginSchema = z.object({
   phone: z.string().regex(iranPhone, 'شماره موبایل معتبر نیست.'),
   password: z.string().min(8).max(72).refine((value) => new TextEncoder().encode(value).length <= 72),
 });
+export const serviceSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  description: z.string().trim().max(1000).default(''),
+  category: z.enum(['LAUNDRY', 'DRY_CLEANING', 'IRONING', 'STAIN_REMOVAL', 'TAILORING', 'DYEING', 'HOME_TEXTILE']),
+  basePrice: z.number().int().min(0).max(1_000_000_000),
+  unit: z.string().trim().min(1).max(30).default('عدد'),
+  image: z.string().trim().max(500).nullable().optional(),
+  isActive: z.boolean().default(true),
+  sortOrder: z.number().int().min(0).max(10000).default(0),
+});
+
 export const createOrderSchema = z.object({
   addressId: z.string().min(1),
   pickupAt: z.string().datetime().refine((value) => new Date(value).getTime() > Date.now(), 'زمان دریافت باید در آینده باشد.'),

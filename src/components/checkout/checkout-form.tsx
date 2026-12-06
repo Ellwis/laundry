@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Banknote, Check, CreditCard, Loader2, ShieldCheck, WalletCards } from 'lucide-react';
 import { FormEvent, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import type { AddonDefinition, TemplateDefinition } from '@/data/catalog';
 import { formatToman } from '@/lib/format';
 import { orderService } from '@/services/order.service';
@@ -23,6 +24,7 @@ const methods: readonly { method: PaymentMethod; title: string; description: str
 ] as const;
 
 export function CheckoutForm({ template, selectedAddons, paymentAvailability }: Props) {
+  const router = useRouter();
   const [method, setMethod] = useState<PaymentMethod>('CARD_TO_CARD');
   const [businessName, setBusinessName] = useState('');
   const [notes, setNotes] = useState('');
@@ -44,7 +46,7 @@ export function CheckoutForm({ template, selectedAddons, paymentAvailability }: 
         businessName,
         customerNotes: notes,
       });
-      window.location.assign(`/dashboard/orders/${data.orderId}?payment=${data.paymentId ?? ''}`);
+      router.push(`/dashboard/orders/${data.orderId}?payment=${data.paymentId ?? ''}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'خطایی رخ داد.');
     } finally { setLoading(false); }

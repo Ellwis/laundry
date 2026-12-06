@@ -1,4 +1,4 @@
-export type PaymentMethod = 'ONLINE' | 'CARD_TO_CARD' | 'SNAPP_PAY' | 'DIGI_PAY';
+export type PaymentMethod = 'ZARINPAL' | 'CARD_TO_CARD' | 'ONLINE' | 'SNAPP_PAY' | 'DIGI_PAY';
 
 export type PaymentStatus =
   | 'PENDING'

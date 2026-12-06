@@ -126,3 +126,20 @@
 .admin-chart-empty{font-size:11px;color:var(--muted);text-align:center;padding:25px 0}
 @media(max-width:760px){.admin-report-grid{grid-template-columns:1fr}.admin-chart-wide{grid-column:auto}.admin-service-item{align-items:flex-start;flex-direction:column}.admin-service-item-main{width:100%}.admin-service-item-actions{width:100%;justify-content:flex-start}}
 @media(max-width:520px){.admin-service-fields{grid-template-columns:1fr}.admin-service-description,.admin-service-fields .admin-service-active{grid-column:auto}.admin-service-toolbar{align-items:flex-start;flex-direction:column}.admin-service-toolbar .btn{width:100%}.admin-quick-links .btn{flex:1;justify-content:center}.admin-report-stats{grid-template-columns:1fr}.admin-service-item-main{align-items:flex-start;flex-direction:column}}
+
+.payment-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.payment-choice-grid .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.payment-review-list{display:grid;gap:14px}
+.payment-review-card{padding:20px;display:grid;gap:16px}
+.payment-review-card__summary{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.payment-review-card__summary h2{font-size:15px;margin:5px 0}
+.payment-review-card__summary p{font-size:12px;color:var(--muted);margin:0}
+.payment-review-card__amount{display:grid;gap:5px;text-align:left}
+.payment-review-card__amount span,.payment-review-card__amount small{font-size:11px;color:var(--muted)}
+.payment-review-card__amount strong{font-size:17px}
+.payment-review-card__details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.payment-review-card__details>div{display:grid;gap:4px;min-width:0}
+.payment-review-card__details span{font-size:10px;color:var(--muted)}
+.payment-review-card__details strong,.payment-review-card__details a{font-size:12px;overflow-wrap:anywhere}
+.payment-review-card__footer{display:flex;justify-content:flex-end}
+@media(max-width:600px){.payment-choice-grid{grid-template-columns:1fr}.payment-review-card__summary{flex-direction:column}.payment-review-card__amount{text-align:right}.payment-review-card__details{grid-template-columns:1fr}}

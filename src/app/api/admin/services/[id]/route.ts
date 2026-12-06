@@ -1,20 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { z, ZodError } from 'zod';
+import { ZodError } from 'zod';
 import { getSessionUser } from '@/lib/server/auth';
 import { apiError } from '@/lib/server/api-response';
 import { prisma } from '@/lib/prisma';
+import { serviceSchema } from '@/lib/server/schemas';
 import { canHardDeleteService } from '@/lib/admin-service-policy';
-
-const serviceSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  description: z.string().trim().max(1000).default(''),
-  category: z.enum(['LAUNDRY', 'DRY_CLEANING', 'IRONING', 'STAIN_REMOVAL', 'TAILORING', 'DYEING', 'HOME_TEXTILE']),
-  basePrice: z.number().int().min(0).max(1_000_000_000),
-  unit: z.string().trim().min(1).max(30).default('عدد'),
-  image: z.string().trim().max(500).nullable().optional(),
-  isActive: z.boolean().default(true),
-  sortOrder: z.number().int().min(0).max(10000).default(0),
-});
 
 async function requireAdmin() {
   const user = await getSessionUser();
@@ -39,9 +29,26 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
 export async function DELETE(_request: NextRequest, context: { params: Promise<{ id: string }> }) {
   if (!await requireAdmin()) return apiError(403, 'FORBIDDEN', 'دسترسی مدیر سیستم لازم است.');
   const { id } = await context.params;
-  const service = await prisma.service.findUnique({ where: { id }, select: { id: true, _count: { select: { orderItems: true } } } });
-  if (!service) return apiError(404, 'SERVICE_NOT_FOUND', 'خدمت پیدا نشد.');
-  if (!canHardDeleteService(service._count.orderItems)) return apiError(409, 'SERVICE_IN_USE', 'این خدمت در سفارش‌های قبلی استفاده شده است؛ برای حفظ سوابق، آن را غیرفعال کنید.');
-  await prisma.service.delete({ where: { id } });
-  return NextResponse.json({ data: { id, deleted: true } });
+
+  try {
+    const result = await prisma.$transaction(async (transaction) => {
+      const service = await transaction.service.findUnique({
+        where: { id },
+        select: { id: true, _count: { select: { orderItems: true } } },
+      });
+      if (!service) return 'NOT_FOUND' as const;
+      if (!canHardDeleteService(service._count.orderItems)) return 'IN_USE' as const;
+      await transaction.service.delete({ where: { id } });
+      return 'DELETED' as const;
+    });
+
+    if (result === 'NOT_FOUND') return apiError(404, 'SERVICE_NOT_FOUND', 'خدمت پیدا نشد.');
+    if (result === 'IN_USE') return apiError(409, 'SERVICE_IN_USE', 'این خدمت در سفارش‌های قبلی استفاده شده است؛ برای حفظ سوابق، آن را غیرفعال کنید.');
+    return NextResponse.json({ data: { id, deleted: true } });
+  } catch (error) {
+    if (['P2003', 'P2034'].includes((error as { code?: string })?.code ?? '')) {
+      return apiError(409, 'SERVICE_IN_USE', 'این خدمت هم‌زمان در سفارشی استفاده شده و قابل حذف نیست.');
+    }
+    return apiError(500, 'SERVICE_DELETE_FAILED', 'حذف خدمت انجام نشد.');
+  }
 }

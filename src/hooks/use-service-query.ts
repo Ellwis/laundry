@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface QueryState<T> {
   data: T | null;
@@ -14,11 +14,17 @@ export function useServiceQuery<T>(fetcher: () => Promise<T>, dependencies: read
     error: null,
     isLoading: true,
   });
+  const fetcherRef = useRef(fetcher);
+  const dependencyKey = JSON.stringify(dependencies);
 
-  const runQuery = useEffectEvent(async () => {
+  useEffect(() => {
+    fetcherRef.current = fetcher;
+  }, [fetcher]);
+
+  const refetch = useCallback(async () => {
     setState((current) => ({ ...current, isLoading: true, error: null }));
     try {
-      const data = await fetcher();
+      const data = await fetcherRef.current();
       setState({ data, error: null, isLoading: false });
     } catch (error) {
       setState({
@@ -27,14 +33,29 @@ export function useServiceQuery<T>(fetcher: () => Promise<T>, dependencies: read
         isLoading: false,
       });
     }
-  });
+  }, []);
 
   useEffect(() => {
-    void runQuery();
-  }, dependencies);
+    let active = true;
+    Promise.resolve()
+      .then(() => fetcherRef.current())
+      .then((data) => {
+        if (active) setState({ data, error: null, isLoading: false });
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setState({
+            data: null,
+            error: error instanceof Error ? error.message : 'خطایی رخ داد.',
+            isLoading: false,
+          });
+        }
+      });
 
-  return {
-    ...state,
-    refetch: runQuery,
-  };
+    return () => {
+      active = false;
+    };
+  }, [dependencyKey]);
+
+  return { ...state, refetch };
 }

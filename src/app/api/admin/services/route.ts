@@ -1,20 +1,10 @@
 import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { z, ZodError } from 'zod';
+import { ZodError } from 'zod';
 import { getSessionUser } from '@/lib/server/auth';
 import { apiError } from '@/lib/server/api-response';
 import { prisma } from '@/lib/prisma';
-
-const serviceSchema = z.object({
-  name: z.string().trim().min(2).max(100),
-  description: z.string().trim().max(1000).default(''),
-  category: z.enum(['LAUNDRY', 'DRY_CLEANING', 'IRONING', 'STAIN_REMOVAL', 'TAILORING', 'DYEING', 'HOME_TEXTILE']),
-  basePrice: z.number().int().min(0).max(1_000_000_000),
-  unit: z.string().trim().min(1).max(30).default('عدد'),
-  image: z.string().trim().max(500).nullable().optional(),
-  isActive: z.boolean().default(true),
-  sortOrder: z.number().int().min(0).max(10000).default(0),
-});
+import { serviceSchema } from '@/lib/server/schemas';
 
 async function requireAdmin() {
   const user = await getSessionUser();

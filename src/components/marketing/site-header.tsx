@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { LogOut, Menu, Shirt, UserRound, X } from 'lucide-react';
 
 interface SessionUser {
@@ -13,6 +14,7 @@ interface SessionUser {
 }
 
 export function SiteHeader() {
+  const router = useRouter();
   const [user, setUser] = useState<SessionUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -63,7 +65,10 @@ export function SiteHeader() {
       // The API deletes the server-side session and expires the HttpOnly auth cookie.
       const response = await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
       if (!response.ok) throw new Error('Logout failed');
-      window.location.assign('/');
+      setUser(null);
+      setIsLoggingOut(false);
+      router.push('/');
+      router.refresh();
     } catch {
       setIsLoggingOut(false);
     }

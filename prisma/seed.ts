@@ -13,7 +13,7 @@ type CatalogItem = {
 };
 
 const products: CatalogItem[] = [
-  // Clothing prices copied from the supplied Love N Laundry price page.
+  // Initial service prices for the Adrina laundry catalog.
   { slug: 'shirt', name: 'پیراهن', price: 300000, category: 'DRY_CLEANING', description: 'برای پیراهن‌هایی که به شست‌وشوی جداگانه و رسیدگی متناسب با جنس پارچه نیاز دارند.', image: '/laundry-items/shirt.png' },
   { slug: 'wool-shirt', name: 'پیراهن پشمی', price: 360000, category: 'DRY_CLEANING', description: 'برای پیراهن پشمی؛ روش رسیدگی با توجه به جنس و برچسب مراقبت لباس انتخاب می‌شود.', image: '/laundry-items/wool-shirt.png' },
   { slug: 'tshirt', name: 'تیشرت', price: 240000, category: 'DRY_CLEANING', description: 'شست‌وشوی تیشرت و لباس‌های روزمره.', image: '/laundry-items/tshirt.png' },

@@ -1,6 +1,6 @@
 'use client';
 
-import { startTransition, useEffect, useEffectEvent, useState } from 'react';
+import { startTransition, useCallback, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ThemeProvider } from '@/components/theme/theme-provider';
 import { AuthContext } from '@/hooks/use-auth';
@@ -11,7 +11,7 @@ export function AppProvider({ children }: { readonly children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const refresh = useEffectEvent(async () => {
+  const refresh = useCallback(async () => {
     try {
       const nextUser = await authService.getCurrentUser();
       startTransition(() => {
@@ -24,7 +24,7 @@ export function AppProvider({ children }: { readonly children: ReactNode }) {
         setIsLoading(false);
       });
     }
-  });
+  }, []);
 
   useEffect(() => {
     void refresh();

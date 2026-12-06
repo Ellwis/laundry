@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {ArrowLeft, LogOut, PackageCheck, Plus, Shirt} from 'lucide-react';
+import {ArrowLeft, LogOut, MapPin, PackageCheck, Plus, Shirt} from 'lucide-react';
 import {SiteHeader} from '@/components/marketing/site-header';
 import {SiteFooter} from '@/components/marketing/site-footer';
 import {getSessionUser} from '@/lib/server/auth';
@@ -19,13 +19,14 @@ const toman = (value: number) => `${new Intl.NumberFormat('fa-IR').format(value)
 export default async function DashboardPage() {
     const user = await getSessionUser();
     if (!user) redirect('/login?next=/dashboard');
-    const [orders, addresses] = await Promise.all([
+    const [orders, ordersCount, addresses] = await Promise.all([
         prisma.order.findMany({
             where: {userId: user.id},
             include: {items: {include: {service: true}}},
             orderBy: {createdAt: 'desc'},
             take: 8
         }),
+        prisma.order.count({ where: { userId: user.id } }),
         prisma.address.findMany({where: {userId: user.id}, orderBy: {createdAt: 'desc'}}),
     ]);
     return <><SiteHeader/>
@@ -39,11 +40,13 @@ export default async function DashboardPage() {
                     </form>
                 </div>
                 <div className="dashboard-stats">
-                    <article><PackageCheck/><span>کل سفارش‌ها</span><b>{orders.length.toLocaleString('fa-IR')}</b>
+                    <article><PackageCheck/><span>کل سفارش‌ها</span><b>{ordersCount.toLocaleString('fa-IR')}</b>
                     </article>
                     <article><Shirt/><span>آدرس‌های ثبت‌شده</span><b>{addresses.length.toLocaleString('fa-IR')}</b>
                     </article>
                     <article><Plus/><span>شروع سفارش جدید</span><Link href="/prices">انتخاب خدمات <ArrowLeft size={15}/></Link>
+                    </article>
+                    <article><MapPin/><span>مدیریت آدرس‌ها</span><Link href="/dashboard/addresses">مشاهده آدرس‌ها <ArrowLeft size={15}/></Link>
                     </article>
                 </div>
                 <section className="orders-panel">
@@ -55,13 +58,13 @@ export default async function DashboardPage() {
                             موردنیازت را انتخاب کن تا اولین سفارش را ثبت کنیم.</p><Link className="btn btn-primary"
                                                                                         href="/prices">مشاهده
                             قیمت‌ها</Link></div> :
-                        <div className="orders-list">{orders.map(order => <article className="order-row" key={order.id}>
+                        <div className="orders-list">{orders.map(order => <Link className="order-row" href={`/dashboard/orders/${order.id}`} key={order.id}>
                             <div>
                                 <b>{order.orderNumber}</b><small>{new Date(order.createdAt).toLocaleDateString('fa-IR')}</small>
                             </div>
                             <span
                                 className={`status-pill status-${order.status.toLowerCase()}`}>{statusLabels[order.status] ?? order.status}</span><b>{toman(order.total)}</b>
-                        </article>)}</div>}
+                        </Link>)}</div>}
                 </section>
             </div>
         </main>

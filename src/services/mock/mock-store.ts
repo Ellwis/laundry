@@ -540,6 +540,7 @@ export const mockStore = {
         return accumulator;
       }, {
         ONLINE: 0,
+        ZARINPAL: 0,
         CARD_TO_CARD: 0,
         SNAPP_PAY: 0,
         DIGI_PAY: 0,

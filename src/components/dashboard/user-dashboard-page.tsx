@@ -7,13 +7,11 @@ import { StatusBadge } from '@/components/dashboard/status-badge';
 import { EmptyState } from '@/components/shared/empty-state';
 import { ErrorState } from '@/components/shared/error-state';
 import { LoadingState } from '@/components/shared/loading-state';
-import { useAuth } from '@/hooks/use-auth';
 import { useServiceQuery } from '@/hooks/use-service-query';
 import { formatDate, formatToman } from '@/lib/format';
 import { userService } from '@/services/user.service';
 
 export function UserDashboardPage() {
-  const { user } = useAuth();
   const { data, error, isLoading, refetch } = useServiceQuery(() => userService.getDashboardSummary());
 
   if (isLoading) return <LoadingState message="در حال بارگذاری داشبورد..." />;
@@ -29,7 +27,7 @@ export function UserDashboardPage() {
       <div className="page-heading">
         <div>
           <span>خوش آمدید</span>
-          {/*<h1>{user?.firstName ? `${user.firstName}، وضعیت سفارش‌هایت اینجاست` : 'وضعیت سفارش‌هایت اینجاست'}</h1>*/}
+          <h1>وضعیت سفارش‌هایت اینجاست</h1>
           <p>آخرین تغییرات پروژه و پرداخت‌ها را بدون نیاز به پیگیری جداگانه ببین.</p>
         </div>
         <Link href="/#templates" className="btn btn--primary">ثبت سفارش جدید <ArrowLeft size={17} /></Link>

@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { PersianDateTimePicker } from './persian-date-time-picker';
 import {
   ArrowLeft,
@@ -31,7 +32,6 @@ type Service = {
   image?: string | null;
 };
 type Address = { id: string; title: string; city: string; addressLine: string; isDefault: boolean };
-type Line = { service: Service; quantity: number };
 
 const toman = (amount: number) => `${new Intl.NumberFormat('fa-IR').format(amount)} تومان`;
 
@@ -55,6 +55,7 @@ const categoryTabs = [
 ];
 
 export function OrderBuilder() {
+  const router = useRouter();
   const [services, setServices] = useState<Service[]>([]);
   const [lines, setLines] = useState<Record<string, number>>({});
   const [addresses, setAddresses] = useState<Address[]>([]);
@@ -72,6 +73,9 @@ export function OrderBuilder() {
     postalCode: '',
   });
   const [pickupAt, setPickupAt] = useState('');
+  const [createdAddressId, setCreatedAddressId] = useState<string | null>(null);
+  const idempotencyKeyRef = useRef<string | null>(null);
+  const idempotencyPayloadRef = useRef<string | null>(null);
 
   useEffect(() => {
     Promise.all([
@@ -123,7 +127,7 @@ export function OrderBuilder() {
       if (selected.length === 0) throw new Error('حداقل یک لباس یا خدمت انتخاب کن.');
       if (!pickupAt) throw new Error('زمان دریافت لباس را انتخاب کن.');
 
-      let addressId = addresses.find((address) => address.isDefault)?.id ?? addresses[0]?.id;
+      let addressId = createdAddressId ?? addresses.find((address) => address.isDefault)?.id ?? addresses[0]?.id;
 
       if (!addressId) {
         const addressResponse = await fetch('/api/addresses', {
@@ -135,20 +139,29 @@ export function OrderBuilder() {
         if (!addressResponse.ok) {
           throw new Error(addressResult.error?.message ?? 'ثبت آدرس انجام نشد.');
         }
-        addressId = addressResult.data.id;
+        const createdId = addressResult.data?.id;
+        if (typeof createdId !== 'string' || !createdId) throw new Error('شناسه آدرس ثبت‌شده معتبر نیست.');
+        addressId = createdId;
+        setCreatedAddressId(createdId);
       }
 
+      const orderPayload = {
+        addressId,
+        pickupAt: new Date(pickupAt).toISOString(),
+        items: selected.map(({ service, quantity }) => ({ serviceId: service.id, quantity })),
+      };
+      const payloadFingerprint = JSON.stringify(orderPayload);
+      if (idempotencyPayloadRef.current !== payloadFingerprint) {
+        idempotencyKeyRef.current = crypto.randomUUID();
+        idempotencyPayloadRef.current = payloadFingerprint;
+      }
       const response = await fetch('/api/orders', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          addressId,
-          pickupAt: new Date(pickupAt).toISOString(),
-          items: selected.map(({ service, quantity }) => ({
-            serviceId: service.id,
-            quantity,
-          })),
-        }),
+        headers: {
+          'Content-Type': 'application/json',
+          'Idempotency-Key': idempotencyKeyRef.current!,
+        },
+        body: JSON.stringify(orderPayload),
       });
       const result = await response.json();
 
@@ -156,7 +169,9 @@ export function OrderBuilder() {
         throw new Error(result.error?.message ?? 'ثبت سفارش انجام نشد.');
       }
 
-      setSuccess(`سفارش ${result.data.orderNumber} با موفقیت ثبت شد.`);
+      idempotencyKeyRef.current = null;
+      router.push(`/dashboard/orders/${result.data.id}`);
+      idempotencyPayloadRef.current = null;
       setLines({});
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'خطای ناشناخته');

@@ -12,6 +12,7 @@ export const orderStatusMeta = {
 
 export const paymentMethodMeta = {
   ONLINE: 'درگاه بانکی',
+  ZARINPAL: 'زرین‌پال',
   CARD_TO_CARD: 'کارت به کارت',
   SNAPP_PAY: 'اسنپ‌پی',
   DIGI_PAY: 'دیجی‌پی',
