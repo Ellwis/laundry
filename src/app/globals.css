@@ -436,7 +436,7 @@ select option{padding:10px;background:#fff;color:#243b33;font-family:IRANYekan,T
 }
 
 /* Adrina payment experience: preserve the existing green/mint brand palette. */
-.order-payment-panel{display:grid;gap:18px;border:1px solid var(--line);background:linear-gradient(180deg,#fff 0%,#fbfdfc 100%);}
+.order-payment-panel{display:grid;gap:18px;border:1px solid var(--line);background:linear-gradient(180deg,#fff 0%,#fbfdfc 100%); margin-top: 10px}
 .order-payment-panel>.panel-heading{align-items:flex-start;flex-wrap:wrap;margin-bottom:0;}
 .order-payment-panel>.panel-heading h2{margin:2px 0 0;}
 .order-payment-panel>.panel-heading p{margin:5px 0 0;color:var(--muted);font-size:12px;}
