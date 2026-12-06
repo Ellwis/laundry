@@ -258,3 +258,76 @@
 #services{scroll-margin-top:96px}
 @media(max-width:900px){.admin-topbar__inner{gap:12px;width:calc(100% - 24px)}.admin-brand{font-size:14px}.admin-topbar .admin-navigation a{padding:8px;font-size:10px;gap:5px}}
 @media(max-width:700px){.admin-topbar__inner{align-items:flex-start;flex-direction:column;gap:4px;padding-top:10px}.admin-brand .brand-mark{width:34px;height:34px}.admin-topbar .admin-navigation__inner{min-height:48px}.admin-topbar .admin-navigation{width:100%}.admin-page-heading{gap:18px;margin-bottom:30px}.admin-table-toolbar{align-items:stretch;flex-direction:column}.admin-table-search{width:100%}.admin-customers-panel{padding:16px}.admin-order-progress-panel{padding:17px 13px;overflow:hidden}.admin-order-progress{overflow-x:auto;justify-content:flex-start;padding:8px 0 12px;scrollbar-width:thin}.admin-order-progress li{flex:0 0 104px}.admin-order-progress li:not(:last-child)::after{right:calc(50% + 22px);width:60px}.admin-order-progress__label{font-size:10px}}
+
+/* Shared page-height behavior: short pages keep the footer at the bottom. */
+html,body{min-height:100%;}
+body{min-height:100vh;display:flex;flex-direction:column;}
+body>main.dashboard-main,body>main.inner-page{flex:1 0 auto;}
+.dashboard-main,.inner-page{min-height:0;}
+.dashboard-main{display:flow-root;}
+
+/* Customer list: full-width readable data table with a clear header. */
+.admin-customers-panel{width:100%;min-height:340px;padding:28px 30px;}
+.admin-customers-panel .data-table-wrap{width:100%;overflow-x:auto;border:1px solid #e4ece8;border-radius:13px;background:#fff;}
+.admin-customers-table{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;table-layout:auto;}
+.admin-customers-table thead{display:table-header-group;}
+.admin-customers-table thead tr{background:#f1f7f4;}
+.admin-customers-table th{height:58px;padding:15px 20px;color:#40574e;font-size:12px;font-weight:800;text-align:right;white-space:nowrap;border-bottom:1px solid #dfeae4;}
+.admin-customers-table td{height:64px;padding:14px 20px;color:#42534c;font-size:13px;text-align:right;white-space:nowrap;border-bottom:1px solid #edf2ef;}
+.admin-customers-table tbody tr:last-child td{border-bottom:0;}
+.admin-customers-table tbody tr:nth-child(even){background:#fbfdfc;}
+.admin-customers-table tbody tr:hover{background:#f1f8f4;}
+.admin-customers-table td:first-child strong{font-size:13px;color:#1c342c;font-weight:800;}
+.admin-customers-table td[dir=ltr]{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.15px;}
+.admin-customers-table th:nth-child(1){min-width:190px;}
+.admin-customers-table th:nth-child(2){min-width:155px;}
+.admin-customers-table th:nth-child(3){min-width:190px;}
+.admin-customers-table th:nth-child(4){min-width:125px;}
+.admin-customers-table th:nth-child(5){min-width:145px;}
+.admin-table-toolbar{margin-bottom:24px;}
+.admin-table-toolbar>div{display:grid;gap:4px;}
+.admin-table-toolbar h2{font-size:17px;color:#1c342c;}
+.admin-table-toolbar p{font-size:12px;}
+.admin-table-search{min-height:48px;width:min(400px,100%);background:#fff;border-color:#dce7e1;}
+.admin-table-search input{font-size:13px;}
+
+/* Consistent modern select controls across admin forms and dashboards. */
+select{appearance:none;-webkit-appearance:none;min-height:44px;padding:10px 40px 10px 38px!important;border:1px solid #dce7e1!important;border-radius:11px!important;background-color:#fff!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236f7e7b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:left 13px center!important;color:#243b33!important;font:inherit!important;font-size:12px!important;line-height:1.5;cursor:pointer;transition:border-color .18s,box-shadow .18s,background-color .18s;}
+select:hover{border-color:#a9cbbd!important;background-color:#fbfdfc!important;}
+select:focus{outline:0;border-color:var(--green)!important;box-shadow:0 0 0 4px rgba(20,125,105,.10)!important;}
+select:disabled{opacity:.55;cursor:not-allowed;background-color:#f4f7f5!important;}
+select option{padding:10px;background:#fff;color:#243b33;font-family:IRANYekan,Tahoma,sans-serif;}
+.admin-status select,.sticky-action-panel .admin-status select{min-height:44px;padding-inline:36px 12px!important;border-radius:11px!important;font-size:11px!important;}
+.admin-service-fields select{width:100%;min-height:46px;}
+.admin-service-fields input:not([type=checkbox]),.admin-service-fields textarea{min-height:46px;border-radius:11px;padding:11px 13px;font-size:12px;}
+.admin-service-fields label{gap:7px;}
+.admin-service-fields select:focus,.admin-service-fields input:focus,.admin-service-fields textarea:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 4px rgba(20,125,105,.09);}
+
+@media(max-width:700px){
+ .admin-customers-panel{padding:17px 14px;}
+ .admin-customers-table{min-width:760px;}
+ .admin-customers-table th,.admin-customers-table td{padding:13px 15px;}
+ .admin-table-toolbar{gap:14px;}
+}
+
+/* Reports: distinct semantic chart palettes and icon-led headings. */
+.admin-report-stat-title{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:700;}
+.admin-report-stat-title svg{flex:0 0 auto;color:var(--green);stroke-width:2.1;}
+.admin-chart-title{display:flex;align-items:flex-start;gap:10px;}
+.admin-chart-title>svg{flex:0 0 auto;margin-top:3px;stroke-width:2.1;}
+.admin-chart-title h2{margin:0;}
+.admin-chart-title p{margin:3px 0 0;}
+.admin-chart-orders .admin-chart-title>svg{color:#0f9f83;}
+.admin-chart-revenue .admin-chart-title>svg{color:#d18b28;}
+.admin-chart-status .admin-chart-title>svg{color:#6474c8;}
+.admin-chart-services .admin-chart-title>svg{color:#bd6b91;}
+.admin-chart-orders .admin-line-chart svg line{stroke:#d9ebe5;}
+.admin-chart-revenue .admin-column-track{background:#fbf1df;}
+.admin-chart-revenue .admin-column-track i{background:linear-gradient(180deg,#f3c66d,#d18b28);}
+.admin-chart-status .admin-horizontal-track{background:#eceefa;}
+.admin-chart-status .admin-horizontal-track i{background:linear-gradient(90deg,#9aa5e7,#6474c8);}
+.admin-chart-services .admin-horizontal-track{background:#f8eaf0;}
+.admin-chart-services .admin-horizontal-track i{background:linear-gradient(90deg,#e4a0bb,#bd6b91);}
+.admin-chart-orders .admin-line-chart svg polyline{stroke:#0f9f83;}
+.admin-chart-orders .admin-line-chart svg circle{fill:#0f9f83;}
+@media(max-width:520px){.admin-chart-title{gap:8px}.admin-report-stat-title{font-size:10px}}
