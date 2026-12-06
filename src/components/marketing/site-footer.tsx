@@ -1,17 +1,13 @@
 import Link from 'next/link';
 import { MapPin, Phone, Clock3 } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import { FooterParticles } from '@/components/marketing/footer-particles';
 
 export function SiteFooter() {
   return (
     <footer className="site-footer" id="contact">
-      <div className="footer-spline-background" aria-hidden="true">
-        <iframe
-          src="https://my.spline.design/animatedbackgroundgradientforweb-jvJDeBWjMvShkjPKxPRUswLq"
-          title=""
-          loading="lazy"
-          tabIndex={-1}
-        />
+      <div className="footer-particles-background" aria-hidden="true">
+        <FooterParticles />
       </div>
       <div className="container footer-grid">
         <div>
