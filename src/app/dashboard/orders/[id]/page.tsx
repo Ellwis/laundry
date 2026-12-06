@@ -8,8 +8,11 @@ import { getOrderStatusLabel } from '@/lib/order-status-labels';
 import { getSessionUser } from '@/lib/server/auth';
 import { prisma } from '@/lib/prisma';
 import { OrderPaymentPanel } from '@/components/payments/order-payment-panel';
+import { isPaymentInProgress } from '@/lib/payments/payment-status';
 
 const toman = (value: number) => `${new Intl.NumberFormat('fa-IR').format(value)} تومان`;
+const paymentLabels: Record<string, string> = { PENDING: 'در انتظار پرداخت', AWAITING_RECEIPT: 'در انتظار رسید', AWAITING_REVIEW: 'در انتظار بررسی', APPROVED: 'تأییدشده', REJECTED: 'ردشده', FAILED: 'ناموفق', CANCELLED: 'لغوشده' };
+const paymentMethods: Record<string, string> = { CARD_TO_CARD: 'کارت‌به‌کارت', ZARINPAL: 'زرین‌پال' };
 
 
 export default async function CustomerOrderDetailsPage({ params }: { params: Promise<{ id: string }> }) {
@@ -22,7 +25,7 @@ export default async function CustomerOrderDetailsPage({ params }: { params: Pro
       items: { include: { service: { select: { name: true, unit: true } } } },
       address: true,
       statusHistory: { orderBy: { createdAt: 'asc' } },
-      payments: { orderBy: { createdAt: 'desc' }, take: 1 },
+      payments: { orderBy: { createdAt: 'desc' } },
     },
   });
   if (!order) notFound();
@@ -61,14 +64,25 @@ export default async function CustomerOrderDetailsPage({ params }: { params: Pro
             <OrderPaymentPanel
               orderId={order.id}
               amount={order.total}
-              payment={order.payments[0] ?? null}
+              payment={order.payments.find((entry) => isPaymentInProgress(entry.status)) ?? order.payments[0] ?? null}
               hasQuoteItems={order.items.some((item) => item.requiresQuote)}
+              cardToCardConfigured={Boolean(process.env.CARD_TO_CARD_BANK_NAME?.trim() && process.env.CARD_TO_CARD_NUMBER?.trim() && process.env.CARD_TO_CARD_HOLDER?.trim())}
+              zarinpalConfigured={Boolean(process.env.ZARINPAL_MERCHANT_ID?.trim() && process.env.NEXT_PUBLIC_APP_URL?.trim())}
               card={{
                 bankName: process.env.CARD_TO_CARD_BANK_NAME ?? '',
                 cardNumber: process.env.CARD_TO_CARD_NUMBER ?? '',
                 cardHolder: process.env.CARD_TO_CARD_HOLDER ?? '',
               }}
             />
+            {order.payments.length > 0 && <section className="payment-history-panel">
+              <div className="panel-heading"><div><h2>سوابق پرداخت</h2><p>تمام تلاش‌های پرداخت این سفارش</p></div></div>
+              <div className="payment-history-list">{order.payments.map((entry) => <article key={entry.id}>
+                <div><strong>{paymentMethods[entry.method] ?? 'روش پرداخت'}</strong><small>{new Date(entry.createdAt).toLocaleString('fa-IR')}</small></div>
+                <span>{paymentLabels[entry.status] ?? 'وضعیت نامشخص'}</span>
+                <b>{toman(entry.amount)}</b>
+                {entry.adminNote && <p>{entry.adminNote}</p>}
+              </article>)}</div>
+            </section>}
           </section>
 
           <aside className="panel">

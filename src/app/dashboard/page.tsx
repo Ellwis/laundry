@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {ArrowLeft, LogOut, MapPin, PackageCheck, Plus, Shirt} from 'lucide-react';
+import {CheckCircle2, Clock3, LogOut, MapPin, PackageCheck} from 'lucide-react';
 import {SiteHeader} from '@/components/marketing/site-header';
 import {SiteFooter} from '@/components/marketing/site-footer';
 import {getSessionUser} from '@/lib/server/auth';
@@ -12,7 +12,7 @@ const toman = (value: number) => `${new Intl.NumberFormat('fa-IR').format(value)
 export default async function DashboardPage() {
     const user = await getSessionUser();
     if (!user) redirect('/login?next=/dashboard');
-    const [orders, ordersCount, addresses] = await Promise.all([
+    const [orders, ordersCount, addresses, activeOrders, deliveredOrders] = await Promise.all([
         prisma.order.findMany({
             where: {userId: user.id},
             include: {items: {include: {service: true}}},
@@ -21,6 +21,8 @@ export default async function DashboardPage() {
         }),
         prisma.order.count({ where: { userId: user.id } }),
         prisma.address.findMany({where: {userId: user.id}, orderBy: {createdAt: 'desc'}}),
+        prisma.order.count({ where: { userId: user.id, status: { notIn: ['DELIVERED', 'CANCELLED'] } } }),
+        prisma.order.count({ where: { userId: user.id, status: 'DELIVERED' } }),
     ]);
     return <><SiteHeader/>
         <main className="dashboard-main">
@@ -32,15 +34,11 @@ export default async function DashboardPage() {
                         <button className="btn btn-outline"><LogOut size={17}/> خروج از حساب</button>
                     </form>
                 </div>
-                <div className="dashboard-stats">
-                    <article><PackageCheck/><span>کل سفارش‌ها</span><b>{ordersCount.toLocaleString('fa-IR')}</b>
-                    </article>
-                    <article><Shirt/><span>آدرس‌های ثبت‌شده</span><b>{addresses.length.toLocaleString('fa-IR')}</b>
-                    </article>
-                    <article><Plus/><span>شروع سفارش جدید</span><Link href="/prices">انتخاب خدمات <ArrowLeft size={15}/></Link>
-                    </article>
-                    <article><MapPin/><span>مدیریت آدرس‌ها</span><Link href="/dashboard/addresses">مشاهده آدرس‌ها <ArrowLeft size={15}/></Link>
-                    </article>
+                <div className="dashboard-stats customer-dashboard-stats">
+                    <article><PackageCheck/><span>کل سفارش‌ها</span><b>{ordersCount.toLocaleString('fa-IR')}</b></article>
+                    <article><Clock3/><span>سفارش‌های فعال</span><b>{activeOrders.toLocaleString('fa-IR')}</b></article>
+                    <article><CheckCircle2/><span>تحویل‌شده</span><b>{deliveredOrders.toLocaleString('fa-IR')}</b></article>
+                    <article><MapPin/><span>آدرس‌های ثبت‌شده</span><b>{addresses.length.toLocaleString('fa-IR')}</b></article>
                 </div>
                 <section className="orders-panel">
                     <div className="panel-heading">

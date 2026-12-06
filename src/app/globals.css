@@ -434,3 +434,61 @@ select option{padding:10px;background:#fff;color:#243b33;font-family:IRANYekan,T
  .dashboard-page .address-card-list>.panel:has(>p:only-child){align-items:stretch;flex-direction:column}
  .dashboard-page .address-card-list>.panel:has(>p:only-child) .btn{width:100%}
 }
+
+/* Adrina payment experience: preserve the existing green/mint brand palette. */
+.order-payment-panel{display:grid;gap:18px;border:1px solid var(--line);background:linear-gradient(180deg,#fff 0%,#fbfdfc 100%);}
+.order-payment-panel>.panel-heading{align-items:flex-start;flex-wrap:wrap;margin-bottom:0;}
+.order-payment-panel>.panel-heading h2{margin:2px 0 0;}
+.order-payment-panel>.panel-heading p{margin:5px 0 0;color:var(--muted);font-size:12px;}
+.order-payment-panel>.panel-heading p strong{color:var(--green);font-size:14px;}
+.payment-state-chip{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border:1px solid #dcebe3;border-radius:30px;background:var(--mint);color:var(--green);font-size:10px;font-weight:800;}
+.payment-state-chip--approved{background:#e8f7ef;border-color:#ccebd8;color:#18734e;}
+.payment-state-chip--rejected,.payment-state-chip--failed,.payment-state-chip--cancelled{background:#fff3f1;border-color:#f3d9d4;color:#b54736;}
+.payment-method-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
+.payment-method-option{display:flex;align-items:center;gap:13px;min-width:0;padding:17px;border:1px solid #dce8e1;border-radius:15px;background:#fff;color:var(--ink);text-align:right;transition:border-color .18s,background .18s,transform .18s;cursor:pointer;}
+.payment-method-option:hover:not(:disabled){border-color:#9fcab8;background:#f5fbf7;transform:translateY(-1px);}
+.payment-method-option:disabled{opacity:.6;cursor:wait;}
+.payment-method-option>span{display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border-radius:13px;background:var(--mint);color:var(--green);}
+.payment-method-option>div{display:grid;gap:3px;}
+.payment-method-option strong{font-size:12px;}
+.payment-method-option small,.payment-setup-hint{color:var(--muted);font-size:10px;}
+.payment-card-transfer{display:grid;gap:15px;}
+.payment-card-transfer .card-payment-box__card{padding:21px;border:1px solid #cfe4d8;border-radius:16px;background:linear-gradient(125deg,#f0f8f3 0%,#e7f4ed 100%);color:var(--ink);}
+.payment-card-transfer .card-payment-box__card>span{color:#60776b;font-size:11px;}
+.payment-card-transfer .card-payment-box__card>strong{display:block;margin:10px 0;font-family:Arial,sans-serif;font-size:clamp(19px,3vw,25px);letter-spacing:1.2px;color:#174b3e;}
+.payment-card-transfer .card-payment-box__card>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.payment-card-transfer .mini-button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #c6ded0;border-radius:9px;background:#fff;color:var(--green);font-size:10px;font-weight:700;}
+.payment-success-state{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid #ccebd8;border-radius:14px;background:#f0faf4;color:#18734e;}
+.payment-success-state>svg{flex:0 0 auto;}
+.payment-success-state strong{font-size:13px;}
+.payment-success-state p,.payment-pending-state p{margin:4px 0 0;color:#62766b;font-size:11px;}
+.payment-pending-state{display:grid;gap:13px;}
+.payment-loading{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:11px;}
+.order-payment-panel .form-grid{margin-top:2px;}
+.order-payment-panel .form-field input{width:100%;min-height:45px;padding:10px 12px;border:1px solid #dce8e1;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:12px;}
+.order-payment-panel .form-field input:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 3px rgba(20,125,105,.09);}
+@media(max-width:620px){.payment-method-options{grid-template-columns:1fr}.order-payment-panel{padding:18px 15px}.payment-card-transfer .card-payment-box__card{padding:16px}.payment-card-transfer .card-payment-box__card>div{align-items:flex-start;flex-direction:column}}
+
+/* Refined dashboard metrics using the established Adrina green palette. */
+.dashboard-stats.customer-dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr));}
+.dashboard-stats.customer-dashboard-stats article{min-height:108px;grid-template-columns:38px 1fr;column-gap:12px;row-gap:2px;padding:18px;}
+.dashboard-stats.customer-dashboard-stats article>svg{width:22px;height:22px;}
+.dashboard-stats.customer-dashboard-stats article>b{font-size:21px;color:var(--ink);}
+.dashboard-stats.admin-dashboard-stats{grid-template-columns:repeat(3,minmax(0,1fr));}
+.dashboard-stats.admin-dashboard-stats article{min-height:104px;border-radius:15px;}
+.dashboard-stats.admin-dashboard-stats article:nth-child(4) b{color:#bd762d;}
+@media(max-width:900px){.dashboard-stats.customer-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:640px){.dashboard-stats.customer-dashboard-stats,.dashboard-stats.admin-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dashboard-stats.customer-dashboard-stats article{min-height:94px;padding:14px}.dashboard-stats.admin-dashboard-stats article{min-height:90px;padding:14px}.dashboard-stats.admin-dashboard-stats b{font-size:18px}}
+
+.payment-history-panel{margin-top:20px;padding-top:19px;border-top:1px solid var(--line);}
+.payment-history-panel .panel-heading{margin-bottom:12px;}
+.payment-history-panel .panel-heading h2{font-size:14px;}
+.payment-history-list{display:grid;gap:0;}
+.payment-history-list article{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #edf2ef;}
+.payment-history-list article>div{display:grid;gap:2px;}
+.payment-history-list article strong{font-size:11px;}
+.payment-history-list article small{color:var(--muted);font-size:9px;}
+.payment-history-list article>span{padding:4px 8px;border-radius:20px;background:var(--mint);color:var(--green);font-size:9px;font-weight:700;white-space:nowrap;}
+.payment-history-list article>b{font-size:11px;white-space:nowrap;}
+.payment-history-list article>p{grid-column:1/-1;margin:0;color:#a33b32;font-size:10px;}
+@media(max-width:520px){.payment-history-list article{grid-template-columns:1fr auto;}.payment-history-list article>b{grid-column:1/-1}.payment-history-list article>span{grid-column:2;grid-row:1}}

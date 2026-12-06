@@ -22,12 +22,16 @@ export async function POST(request: NextRequest, context: { params: Promise<{ id
     if (payment.method !== 'CARD_TO_CARD' || !canSubmitReceipt(payment.status)) {
       return apiError(409, 'PAYMENT_NOT_EDITABLE', 'این پرداخت امکان ثبت یا اصلاح رسید ندارد.');
     }
-    const updated = await prisma.payment.updateMany({
-      where: { id, status: payment.status },
-      data: { status: 'AWAITING_REVIEW', transactionReference: input.transactionReference, payerName: input.payerName, receiptUrl: input.receiptUrl || null, adminNote: null },
+    const updated = await prisma.$transaction(async (tx) => {
+      const changed = await tx.payment.updateMany({
+        where: { id, status: payment.status },
+        data: { status: 'AWAITING_REVIEW', transactionReference: input.transactionReference, payerName: input.payerName, receiptUrl: input.receiptUrl || null, adminNote: null },
+      });
+      if (changed.count !== 1) return false;
+      await tx.order.update({ where: { id: payment.orderId }, data: { paymentStatus: 'PENDING' } });
+      return true;
     });
-    if (updated.count !== 1) return apiError(409, 'PAYMENT_CONFLICT', 'وضعیت پرداخت تغییر کرده؛ صفحه را تازه‌سازی کنید.');
-    await prisma.order.update({ where: { id: payment.orderId }, data: { paymentStatus: 'PENDING' } });
+    if (!updated) return apiError(409, 'PAYMENT_CONFLICT', 'وضعیت پرداخت تغییر کرده؛ صفحه را تازه‌سازی کنید.');
     return NextResponse.json({ data: { id, status: 'AWAITING_REVIEW' } });
   } catch (error) {
     if (error instanceof ZodError) return apiError(422, 'VALIDATION_ERROR', 'اطلاعات رسید معتبر نیست.', error.flatten());

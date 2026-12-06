@@ -5,7 +5,10 @@ import { apiError } from '@/lib/server/api-response';
 import { prisma } from '@/lib/prisma';
 import { canReviewCardPayment } from '@/lib/payments/payment-status';
 
-const schema = z.object({ decision: z.enum(['APPROVE', 'REJECT']), adminNote: z.string().trim().max(500).optional() });
+const schema = z.object({ decision: z.enum(['APPROVE', 'REJECT']), adminNote: z.string().trim().max(500).optional() }).refine(
+  (input) => input.decision !== 'REJECT' || (input.adminNote?.length ?? 0) >= 5,
+  { message: 'برای رد رسید، دلیل حداقل ۵ کاراکتری وارد کنید.', path: ['adminNote'] },
+);
 
 export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
   const user = await getSessionUser();

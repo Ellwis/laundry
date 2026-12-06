@@ -7,6 +7,10 @@ export function PaymentReviewActions({ paymentId, onSuccess }: { readonly paymen
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   async function review(decision: 'APPROVE' | 'REJECT') {
+    if (decision === 'REJECT' && note.trim().length < 5) {
+      setError('برای رد رسید، دلیل حداقل ۵ کاراکتری وارد کنید.');
+      return;
+    }
     setLoading(true); setError('');
     try {
       const response = await fetch(`/api/admin/payments/${paymentId}/review`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ decision, adminNote: note }) });

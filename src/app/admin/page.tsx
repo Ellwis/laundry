@@ -13,7 +13,7 @@ export default async function AdminPage() {
     const user = await getSessionUser();
     if (!user) redirect('/login?next=/admin');
     if (user.role !== 'ADMIN') redirect('/dashboard');
-    const [orders, ordersCount, customers, revenue, pendingPayments] = await Promise.all([prisma.order.findMany({
+    const [orders, ordersCount, customers, revenue, pendingPayments, activeOrders, readyOrders] = await Promise.all([prisma.order.findMany({
         include: {
             user: { select: { id: true, firstName: true, lastName: true, phone: true } },
             items: {include: {service: true}}
@@ -21,7 +21,7 @@ export default async function AdminPage() {
     }), prisma.order.count(), prisma.user.count({where: {role: 'CUSTOMER'}}), prisma.order.aggregate({
         where: {paymentStatus: 'PAID'},
         _sum: {total: true}
-    }), prisma.payment.count({ where: { method: 'CARD_TO_CARD', status: 'AWAITING_REVIEW' } })]);
+    }), prisma.payment.count({ where: { method: 'CARD_TO_CARD', status: 'AWAITING_REVIEW' } }), prisma.order.count({ where: { status: { notIn: ['DELIVERED', 'CANCELLED'] } } }), prisma.order.count({ where: { status: 'READY_FOR_DELIVERY' } })]);
     return <>
         <main className="dashboard-main">
             <div className="container">
@@ -32,6 +32,9 @@ export default async function AdminPage() {
                 <div className="admin-quick-links"><Link className="btn btn-outline" href="/admin/services"><Package size={17}/> مدیریت خدمات</Link><Link className="btn btn-outline" href="/admin/reports"><BarChart3 size={17}/> داشبورد گزارشات</Link><Link className="btn btn-outline" href="/admin/users"><UsersRound size={17}/> مدیریت مشتریان</Link><Link className="btn btn-outline" href="/admin/payments"><CreditCard size={17}/> پرداخت‌ها {pendingPayments > 0 ? `(${pendingPayments.toLocaleString('fa-IR')})` : ''}</Link></div>
                 <div className="dashboard-stats admin-dashboard-stats">
                     <article><span>کل سفارش‌ها</span><b>{ordersCount.toLocaleString('fa-IR')}</b></article>
+                    <article><span>سفارش‌های فعال</span><b>{activeOrders.toLocaleString('fa-IR')}</b></article>
+                    <article><span>آماده تحویل</span><b>{readyOrders.toLocaleString('fa-IR')}</b></article>
+                    <article><span>پرداخت‌های منتظر بررسی</span><b>{pendingPayments.toLocaleString('fa-IR')}</b></article>
                     <article><span>مشتریان</span><b>{customers.toLocaleString('fa-IR')}</b></article>
                     <article><span>درآمد پرداخت‌شده</span><b>{toman(revenue._sum.total ?? 0)}</b></article>
                 </div>
