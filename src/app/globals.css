@@ -381,3 +381,56 @@ select option{padding:10px;background:#fff;color:#243b33;font-family:IRANYekan,T
 .admin-status small{flex-basis:100%;}
 @media(max-width:850px){.admin-orders-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.admin-orders-hero{padding:23px;}}
 @media(max-width:600px){.admin-orders-page{padding-top:25px;padding-bottom:45px;}.admin-orders-hero{align-items:flex-start;flex-direction:column;padding:20px;margin-bottom:16px;}.admin-orders-hero .btn{width:100%;}.admin-orders-stats{gap:9px;margin-bottom:15px;}.admin-orders-stat{padding:12px;gap:9px;}.admin-orders-stat__icon{width:35px;height:35px;flex-basis:35px;}.admin-orders-stat strong{font-size:18px;}.admin-orders-stat small{font-size:9px;}.admin-orders-list-heading{padding:17px 15px;}.admin-orders-list{padding:4px 13px;}.admin-orders-card{gap:10px;padding:16px 2px;}.admin-orders-card__number{align-items:flex-start;flex-direction:column;gap:1px;}.admin-orders-card__meta{gap:9px 15px;}.admin-orders-card__footer{flex-wrap:wrap;}.admin-orders-card__action{font-size:10px;}}
+
+
+/* Adrina customer address management */
+.dashboard-page{direction:rtl;width:100%;max-width:100%;color:var(--ink)}
+.dashboard-page .page-heading{align-items:center;margin-bottom:28px}
+.dashboard-page .page-heading>div{gap:5px}
+.dashboard-page .page-heading>div>span{font-size:11px;color:var(--muted)}
+.dashboard-page .page-heading h1{font-size:clamp(25px,3vw,32px);font-weight:800}
+.dashboard-page .page-heading p{font-size:12px}
+.dashboard-page .btn--primary,.dashboard-page .btn--secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 17px;border:1px solid transparent;border-radius:12px;font:inherit;font-size:12px;font-weight:700;white-space:nowrap;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s}
+.dashboard-page .btn--primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(20,125,105,.15)}
+.dashboard-page .btn--primary:hover:not(:disabled){background:var(--green-dark);transform:translateY(-1px)}
+.dashboard-page .btn--secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+.dashboard-page .btn--secondary:hover{border-color:#b9d5c8;color:var(--green)}
+.dashboard-page button:disabled{opacity:.55;cursor:not-allowed}
+.dashboard-page .panel{margin-bottom:16px;padding:25px 27px;border-radius:18px}
+.dashboard-page .panel-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.dashboard-page .panel-heading>div{display:grid;gap:5px}
+.dashboard-page .panel-heading h2{display:flex;align-items:center;gap:8px;margin:0;font-size:15px}
+.dashboard-page .panel-heading h2 svg{color:var(--green)}
+.dashboard-page .icon-button{display:inline-grid;place-items:center;width:38px;height:38px;margin-inline-start:5px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#687a71;transition:.18s}
+.dashboard-page .icon-button:hover:not(:disabled){border-color:#b9d5c8;background:var(--mint);color:var(--green)}
+.dashboard-page .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:start}
+.dashboard-page .form-field{display:grid;gap:7px;min-width:0;margin:0;color:#43564d;font-size:12px;font-weight:700}
+.dashboard-page .form-field>span{display:block}
+.dashboard-page .form-field input:not([type=checkbox]),.dashboard-page .form-field textarea{display:block;width:100%;min-width:0;min-height:46px;margin:0;padding:11px 13px;border:1px solid #dfe9e3;border-radius:11px;outline:0;background:#fff;color:var(--ink);font:inherit;font-size:12px;font-weight:400;transition:border-color .18s,box-shadow .18s}
+.dashboard-page .form-field textarea{min-height:100px;resize:vertical;line-height:1.9}
+.dashboard-page .form-field input:focus,.dashboard-page .form-field textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(20,125,105,.09)}
+.dashboard-page .form-field--full{grid-column:1/-1}
+.dashboard-page .form-field input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:var(--green);vertical-align:middle}
+.dashboard-page .form-field:has(input[type=checkbox])>span{display:flex;align-items:center;gap:9px;font-weight:500}
+.dashboard-page .form-field--full:has(button){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dashboard-page .address-card-list{display:grid;gap:14px}
+.dashboard-page .address-card-list>.panel{margin:0}
+.dashboard-page .address-card-list .panel-heading{margin-bottom:12px}
+.dashboard-page .address-card-list p{margin:7px 0;color:#65766d;font-size:12px;line-height:2}
+.dashboard-page .address-card-list small{display:inline-block;margin-top:5px;color:#7a8982;font-family:Arial,sans-serif;font-size:11px}
+.dashboard-page .eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:10px}
+.dashboard-page .text-action{margin-top:10px;padding:0;border:0;background:transparent;color:var(--green);font:inherit;font-size:11px;font-weight:700}
+.dashboard-page .text-action:hover{text-decoration:underline}
+.dashboard-page>.form-error{margin-bottom:16px}
+.dashboard-page .address-card-list>.panel:has(>p:only-child){display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px}
+.dashboard-page .address-card-list>.panel:has(>p:only-child)>p{margin:0;color:var(--muted)}
+@media(max-width:640px){
+ .dashboard-page .page-heading{align-items:stretch;gap:15px}
+ .dashboard-page .page-heading>.btn{width:100%}
+ .dashboard-page .panel{padding:18px 16px}
+ .dashboard-page .form-grid{grid-template-columns:1fr;gap:14px}
+ .dashboard-page .form-field--full{grid-column:auto}
+ .dashboard-page .form-field--full:has(button) .btn{flex:1}
+ .dashboard-page .address-card-list>.panel:has(>p:only-child){align-items:stretch;flex-direction:column}
+ .dashboard-page .address-card-list>.panel:has(>p:only-child) .btn{width:100%}
+}
