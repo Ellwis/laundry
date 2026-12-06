@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {redirect} from 'next/navigation';
-import {CheckCircle2, Clock3, LogOut, MapPin, PackageCheck} from 'lucide-react';
+import {CheckCircle2, Clock3, MapPin, PackageCheck} from 'lucide-react';
 import {SiteHeader} from '@/components/marketing/site-header';
 import {SiteFooter} from '@/components/marketing/site-footer';
 import {getSessionUser} from '@/lib/server/auth';
@@ -32,9 +32,6 @@ export default async function DashboardPage() {
                         می‌توانی سفارش‌ها و آدرس‌هایت را مدیریت کنی.</p></div>
                     <div className="dashboard-welcome-actions">
                         <Link className="btn btn-outline" href="/dashboard/addresses"><MapPin size={17}/> مدیریت آدرس‌ها</Link>
-                        <form action="/api/auth/logout" method="post">
-                            <button className="btn btn-outline"><LogOut size={17}/> خروج از حساب</button>
-                        </form>
                     </div>
                 </div>
                 <div className="dashboard-stats customer-dashboard-stats">

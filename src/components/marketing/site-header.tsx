@@ -61,6 +61,7 @@ export function SiteHeader() {
 
   const handleLogout = async () => {
     if (isLoggingOut) return;
+    setIsMobileMenuOpen(false);
     setIsLoggingOut(true);
     try {
       // The API deletes the server-side session and expires the HttpOnly auth cookie.
