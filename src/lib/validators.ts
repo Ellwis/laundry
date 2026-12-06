@@ -27,11 +27,7 @@ export const updateProfileSchema = z.object({
   businessName: z.string().trim().max(120),
 });
 
-export const submitCardReceiptSchema = z.object({
-  transactionReference: z.string().trim().min(4, 'شماره پیگیری را وارد کنید.').max(80),
-  payerName: z.string().trim().min(2, 'نام واریزکننده را وارد کنید.').max(120),
-  receiptUrl: z.union([z.literal(''), z.string().trim().url('آدرس رسید معتبر نیست.').max(600)]).optional(),
-});
+export const submitCardReceiptSchema = z.object({});
 
 export const reviewPaymentSchema = z.object({
   decision: z.enum(['APPROVE', 'REJECT']),

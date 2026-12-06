@@ -30,9 +30,12 @@ export default async function DashboardPage() {
                 <div className="dashboard-welcome">
                     <div><span className="eyebrow">پنل مشتری</span><h1>سلام {user.firstName} عزیز</h1><p>از اینجا
                         می‌توانی سفارش‌ها و آدرس‌هایت را مدیریت کنی.</p></div>
-                    <form action="/api/auth/logout" method="post">
-                        <button className="btn btn-outline"><LogOut size={17}/> خروج از حساب</button>
-                    </form>
+                    <div className="dashboard-welcome-actions">
+                        <Link className="btn btn-outline" href="/dashboard/addresses"><MapPin size={17}/> مدیریت آدرس‌ها</Link>
+                        <form action="/api/auth/logout" method="post">
+                            <button className="btn btn-outline"><LogOut size={17}/> خروج از حساب</button>
+                        </form>
+                    </div>
                 </div>
                 <div className="dashboard-stats customer-dashboard-stats">
                     <article><PackageCheck/><span>کل سفارش‌ها</span><b>{ordersCount.toLocaleString('fa-IR')}</b></article>

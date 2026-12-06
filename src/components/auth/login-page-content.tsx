@@ -9,6 +9,7 @@ import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { Brand } from '@/components/ui/brand';
 import { useAuth } from '@/hooks/use-auth';
 import { LoadingState } from '@/components/shared/loading-state';
+import { getPostLoginPath } from '@/lib/auth/navigation';
 
 export function LoginPageContent({ nextPath }: { readonly nextPath: string }) {
   const router = useRouter();
@@ -16,7 +17,7 @@ export function LoginPageContent({ nextPath }: { readonly nextPath: string }) {
 
   useEffect(() => {
     if (isLoading || !user) return;
-    router.replace(user.role === 'ADMIN' && nextPath === '/dashboard' ? '/admin' : nextPath);
+    router.replace(getPostLoginPath(user.role, nextPath));
   }, [isLoading, nextPath, router, user]);
 
   if (isLoading) {

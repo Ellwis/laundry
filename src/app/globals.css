@@ -492,3 +492,8 @@ select option{padding:10px;background:#fff;color:#243b33;font-family:IRANYekan,T
 .payment-history-list article>b{font-size:11px;white-space:nowrap;}
 .payment-history-list article>p{grid-column:1/-1;margin:0;color:#a33b32;font-size:10px;}
 @media(max-width:520px){.payment-history-list article{grid-template-columns:1fr auto;}.payment-history-list article>b{grid-column:1/-1}.payment-history-list article>span{grid-column:2;grid-row:1}}
+
+/* Keep the primary navigation grouped and aligned to the right in RTL headers. */
+.header-inner{direction:rtl}
+.main-nav--right{margin-inline-start:auto;justify-content:flex-start}
+@media(max-width:980px){.main-nav--right{margin-inline-start:0}}

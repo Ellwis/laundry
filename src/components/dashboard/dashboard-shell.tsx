@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { BarChart3, ClipboardList, CreditCard, LayoutDashboard, Menu, ReceiptText, UserRound, UsersRound, X } from 'lucide-react';
+import { BarChart3, ClipboardList, CreditCard, LayoutDashboard, MapPin, Menu, ReceiptText, UserRound, UsersRound, X } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { ThemeToggle } from '@/components/theme/theme-toggle';
@@ -13,6 +13,7 @@ interface Props { readonly mode: 'user' | 'admin'; readonly children: React.Reac
 const userLinks = [
   { href: '/dashboard', label: 'داشبورد', icon: LayoutDashboard, exact: true },
   { href: '/dashboard/orders', label: 'سفارش‌های من', icon: ClipboardList },
+  { href: '/dashboard/addresses', label: 'مدیریت آدرس‌ها', icon: MapPin },
   { href: '/dashboard/profile', label: 'پروفایل و اطلاعات', icon: UserRound },
 ] as const;
 

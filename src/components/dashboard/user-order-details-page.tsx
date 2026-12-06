@@ -65,13 +65,11 @@ export function UserOrderDetailsPage({ orderId }: { readonly orderId: string }) 
               <div className="panel-heading"><div><h2>وضعیت پرداخت</h2><p>{paymentStatusMeta[payment.status as PaymentStatusKey]}</p></div><span className="payment-state">{paymentMethodMeta[payment.method as PaymentMethodKey]}</span></div>
               {payment.method === 'CARD_TO_CARD' && card && ['AWAITING_RECEIPT', 'REJECTED'].includes(payment.status) ? (
                 <>
-                  <div className="notice notice--info">مبلغ <strong>{formatToman(payment.amount)}</strong> را به کارت زیر واریز کنید و سپس شماره پیگیری را ثبت کنید.</div>
+                  <div className="notice notice--info">مبلغ <strong>{formatToman(payment.amount)}</strong> را به کارت زیر واریز کنید و سپس پرداخت را اعلام کنید.</div>
                   {payment.status === 'REJECTED' && payment.adminNote && <div className="notice notice--danger">علت رد رسید: {payment.adminNote}</div>}
                   <CardReceiptForm
                     paymentId={payment.id}
                     card={card}
-                    initialReference={payment.transactionReference}
-                    initialPayerName={payment.payerName}
                   />
                 </>
               ) : (

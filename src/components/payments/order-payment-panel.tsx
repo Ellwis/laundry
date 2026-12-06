@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CreditCard, LoaderCircle, Wallet, Copy, ShieldCheck } from 'lucide-react';
+import { LoaderCircle, Wallet, Copy, ShieldCheck } from 'lucide-react';
 
 type Payment = { id: string; method: string; status: string; amount: number; transactionReference: string | null; payerName: string | null; receiptUrl: string | null; adminNote: string | null; providerReference: string | null };
 type CardInfo = { bankName: string; cardNumber: string; cardHolder: string };
@@ -24,7 +24,6 @@ export function OrderPaymentPanel({
   card,
   hasQuoteItems,
   cardToCardConfigured,
-  zarinpalConfigured,
 }: {
   orderId: string;
   amount: number;
@@ -32,15 +31,11 @@ export function OrderPaymentPanel({
   card: CardInfo;
   hasQuoteItems: boolean;
   cardToCardConfigured: boolean;
-  zarinpalConfigured: boolean;
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [reference, setReference] = useState(payment?.transactionReference ?? '');
-  const [payerName, setPayerName] = useState(payment?.payerName ?? '');
-  const [receiptUrl, setReceiptUrl] = useState('');
 
-  async function choose(method: 'CARD_TO_CARD' | 'ZARINPAL') {
+  async function choose(method: 'CARD_TO_CARD') {
     setLoading(true);
     setError('');
     try {
@@ -72,7 +67,7 @@ export function OrderPaymentPanel({
       const response = await fetch(`/api/payments/${payment.id}/receipt`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ transactionReference: reference, payerName, receiptUrl }),
+        body: JSON.stringify({}),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error?.message ?? 'ثبت رسید انجام نشد.');
@@ -106,12 +101,7 @@ export function OrderPaymentPanel({
           <div><strong>پرداخت با موفقیت تأیید شده است.</strong><p>مبلغ {toman(payment.amount)} دریافت شده است. {payment.providerReference ? `کد پیگیری: ${payment.providerReference}` : ''}</p></div>
         </div>
       ) : payment?.status === 'AWAITING_REVIEW' ? (
-        <div className="notice notice--info">رسید شما ثبت شده و در صف بررسی مدیر است. تا اعلام نتیجه، نیازی به پرداخت مجدد نیست.</div>
-      ) : payment?.method === 'ZARINPAL' && payment.status === 'PENDING' ? (
-        <div className="payment-pending-state">
-          <p>پرداخت آنلاین تکمیل نشده است. در صورت لغو یا بروز مشکل می‌توانید دوباره تلاش کنید.</p>
-          <button className="btn btn-primary" disabled={loading || !zarinpalConfigured} onClick={() => choose('ZARINPAL')}>{loading && <LoaderCircle size={16} className="spin" />} تلاش مجدد برای پرداخت</button>
-        </div>
+        <div className="notice notice--info">اعلام پرداخت شما ثبت شده و منتظر بررسی ادمین است. تا اعلام نتیجه، نیازی به پرداخت مجدد نیست.</div>
       ) : canSendReceipt ? (
         <div className="payment-card-transfer">
           {cardToCardConfigured ? (
@@ -129,11 +119,8 @@ export function OrderPaymentPanel({
           {payment.adminNote && <div className="notice notice--danger">علت رد رسید: {payment.adminNote}</div>}
           {cardToCardConfigured && (
             <form onSubmit={submitReceipt} className="form-grid">
-              <label className="form-field"><span>شماره پیگیری واریز</span><input dir="ltr" required minLength={4} maxLength={80} value={reference} onChange={(event) => setReference(event.target.value)} /></label>
-              <label className="form-field"><span>نام واریزکننده</span><input required minLength={2} maxLength={120} value={payerName} onChange={(event) => setPayerName(event.target.value)} /></label>
-              <label className="form-field form-field--full"><span>لینک تصویر رسید <small>اختیاری</small></span><input dir="ltr" type="url" value={receiptUrl} onChange={(event) => setReceiptUrl(event.target.value)} placeholder="https://..." /></label>
               {error && <p className="form-error form-field--full">{error}</p>}
-              <div className="form-field--full"><button className="btn btn-primary" disabled={loading}>{loading && <LoaderCircle size={16} className="spin" />} ارسال رسید برای بررسی</button></div>
+              <div className="form-field--full"><button className="btn btn-primary" disabled={loading}>{loading && <LoaderCircle size={16} className="spin" />} اعلام پرداخت</button></div>
             </form>
           )}
         </div>
@@ -142,11 +129,9 @@ export function OrderPaymentPanel({
       ) : (
         <>
           <div className="payment-method-options">
-            {cardToCardConfigured && <button className="payment-method-option" disabled={loading} onClick={() => choose('CARD_TO_CARD')}><span><Wallet size={20} /></span><div><strong>کارت‌به‌کارت</strong><small>ثبت رسید و تأیید توسط مدیر</small></div></button>}
-            {zarinpalConfigured && <button className="payment-method-option" disabled={loading} onClick={() => choose('ZARINPAL')}><span><CreditCard size={20} /></span><div><strong>پرداخت آنلاین زرین‌پال</strong><small>پرداخت مستقیم از طریق درگاه بانکی</small></div></button>}
+            {cardToCardConfigured && <button className="payment-method-option" disabled={loading} onClick={() => choose('CARD_TO_CARD')}><span><Wallet size={20} /></span><div><strong>کارت‌به‌کارت</strong><small>واریز به کارت و تأیید توسط ادمین</small></div></button>}
           </div>
-          {!cardToCardConfigured && !zarinpalConfigured && <div className="notice notice--danger">در حال حاضر روش پرداختی فعال نیست. اطلاعات کارت مقصد و تنظیمات درگاه هنوز کامل نشده‌اند؛ لطفاً با پشتیبانی آدرینا تماس بگیرید.</div>}
-          {(!cardToCardConfigured || !zarinpalConfigured) && (cardToCardConfigured || zarinpalConfigured) && <p className="payment-setup-hint">بعضی روش‌های پرداخت موقتاً غیرفعال هستند.</p>}
+          {!cardToCardConfigured && <div className="notice notice--danger">اطلاعات کارت مقصد در دسترس نیست؛ لطفاً با پشتیبانی آدرینا تماس بگیرید.</div>}
           {error && <p className="form-error">{error}</p>}
           {loading && <p className="payment-loading"><LoaderCircle size={16} className="spin" /> در حال آماده‌سازی پرداخت...</p>}
         </>

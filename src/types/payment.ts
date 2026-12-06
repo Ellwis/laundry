@@ -42,11 +42,7 @@ export interface CardToCardInstructions {
   cardHolder: string;
 }
 
-export interface SubmitCardReceiptInput {
-  transactionReference: string;
-  payerName: string;
-  receiptUrl?: string;
-}
+export type SubmitCardReceiptInput = Record<string, never>;
 
 export interface ReviewPaymentInput {
   decision: 'APPROVE' | 'REJECT';

@@ -4,13 +4,14 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { LogOut, Menu, Shirt, UserRound, X } from 'lucide-react';
+import { getAccountHomePath } from '@/lib/auth/navigation';
 
 interface SessionUser {
   id: string;
   firstName: string | null;
   lastName: string | null;
   phone: string;
-  role: 'USER' | 'ADMIN';
+  role: 'CUSTOMER' | 'USER' | 'ADMIN';
 }
 
 export function SiteHeader() {
@@ -81,7 +82,7 @@ export function SiteHeader() {
           <span className="brand-mark"><Shirt size={24} /></span>
           <span>آدرینا<span className="brand-light"> لاندری</span><small>خشکشویی آنلاین</small></span>
         </Link>
-        <nav className="main-nav" aria-label="منوی اصلی">
+        <nav className="main-nav main-nav--right" aria-label="منوی اصلی">
           <Link href="/">صفحه اصلی</Link>
           <Link href="/services">خدمات</Link>
           <Link href="/prices">قیمت‌ها</Link>
@@ -92,7 +93,7 @@ export function SiteHeader() {
         <div className="header-actions">
           {!isLoading && (user ? (
             <>
-              <Link className="btn btn-outline btn-sm" href={user.role === 'ADMIN' ? '/admin' : '/dashboard'}><UserRound size={17} /> حساب کاربری</Link>
+              <Link className="btn btn-outline btn-sm" href={getAccountHomePath(user.role)}><UserRound size={17} /> حساب کاربری</Link>
               <button className="btn btn-outline btn-sm" type="button" onClick={handleLogout} disabled={isLoggingOut}>
                 <LogOut size={17} /> {isLoggingOut ? 'در حال خروج...' : 'خروج'}
               </button>
@@ -133,7 +134,7 @@ export function SiteHeader() {
               <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)}>تماس با ما</Link>
             </nav>
             <div className="mobile-menu-actions">
-              {!isLoading && <Link className="btn btn-outline" href={user ? (user.role === 'ADMIN' ? '/admin' : '/dashboard') : '/login'} onClick={() => setIsMobileMenuOpen(false)}><UserRound size={17} /> {user ? 'حساب کاربری' : 'ورود'}</Link>}
+              {!isLoading && <Link className="btn btn-outline" href={user ? getAccountHomePath(user.role) : '/login'} onClick={() => setIsMobileMenuOpen(false)}><UserRound size={17} /> {user ? 'حساب کاربری' : 'ورود'}</Link>}
               <Link className="btn btn-primary" href="/prices" onClick={() => setIsMobileMenuOpen(false)}>ثبت سفارش</Link>
               {user && <button className="btn btn-outline" type="button" onClick={handleLogout} disabled={isLoggingOut}><LogOut size={17} /> {isLoggingOut ? 'در حال خروج...' : 'خروج'}</button>}
             </div>

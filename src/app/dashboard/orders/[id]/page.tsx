@@ -67,7 +67,6 @@ export default async function CustomerOrderDetailsPage({ params }: { params: Pro
               payment={order.payments.find((entry) => isPaymentInProgress(entry.status)) ?? order.payments[0] ?? null}
               hasQuoteItems={order.items.some((item) => item.requiresQuote)}
               cardToCardConfigured={Boolean(process.env.CARD_TO_CARD_BANK_NAME?.trim() && process.env.CARD_TO_CARD_NUMBER?.trim() && process.env.CARD_TO_CARD_HOLDER?.trim())}
-              zarinpalConfigured={Boolean(process.env.ZARINPAL_MERCHANT_ID?.trim() && process.env.NEXT_PUBLIC_APP_URL?.trim())}
               card={{
                 bankName: process.env.CARD_TO_CARD_BANK_NAME ?? '',
                 cardNumber: process.env.CARD_TO_CARD_NUMBER ?? '',

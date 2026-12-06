@@ -340,7 +340,7 @@ export const mockStore = {
   },
 
   submitCardReceipt(paymentId: string, input: SubmitCardReceiptInput): Payment {
-    const parsed = submitCardReceiptSchema.parse(input);
+    submitCardReceiptSchema.parse(input);
     return mutateDatabase((database) => {
       const currentUser = requireCurrentUser(database);
       const order = database.orders.find((item) => item.userId === currentUser.id && item.payments.some((payment) => payment.id === paymentId));
@@ -350,9 +350,9 @@ export const mockStore = {
         throw new Error('پرداخت پیدا نشد.');
       }
 
-      payment.transactionReference = parsed.transactionReference;
-      payment.payerName = parsed.payerName;
-      payment.receiptUrl = parsed.receiptUrl || null;
+      payment.transactionReference = null;
+      payment.payerName = null;
+      payment.receiptUrl = null;
       payment.status = 'AWAITING_REVIEW';
       payment.updatedAt = new Date().toISOString();
       payment.adminNote = null;
