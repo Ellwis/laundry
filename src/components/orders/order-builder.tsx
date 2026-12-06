@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { PersianDateTimePicker } from './persian-date-time-picker';
 import {
   ArrowLeft,
   BedDouble,
@@ -335,13 +336,7 @@ export function OrderBuilder() {
               )}
               <label>
                 زمان دریافت لباس
-                <input
-                  required
-                  type="datetime-local"
-                  value={pickupAt}
-                  onChange={(event) => setPickupAt(event.target.value)}
-                  min={new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 16)}
-                />
+                <PersianDateTimePicker value={pickupAt} onChange={setPickupAt} />
               </label>
               {error && <p className="form-error">{error}</p>}
               {success && <p className="form-success">{success} <Link href="/dashboard">مشاهده داشبورد</Link></p>}

@@ -57,3 +57,13 @@
 @media(max-width:1100px){.price-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.order-builder{grid-template-columns:minmax(0,1fr) 300px;gap:16px}}
 @media(max-width:760px){.prices-intro{padding:25px 20px;border-radius:18px}.prices-intro-meta{gap:10px 16px}.price-product-grid{grid-template-columns:1fr}.price-product-card{padding:10px}.price-product-image{width:84px;height:94px;flex-basis:84px}.order-builder{display:flex;flex-direction:column}.catalog-column,.order-summary{width:100%}.order-summary{position:static}.price-category-tabs{margin-inline:-5px}}
 @media(min-width:761px) and (max-width:920px){.price-product-grid{grid-template-columns:1fr}.order-builder{grid-template-columns:minmax(0,1fr) 280px}}
+
+/* Persian Jalali date and time picker */
+.persian-date-time-picker{display:block;width:100%}
+.persian-date-time-picker .rmdp-input{width:100%;height:auto;min-height:43px;margin:6px 0 0;padding:10px 11px;border:1px solid #dfe8e3;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:12px;direction:rtl;text-align:right}
+.persian-date-time-picker .rmdp-input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(20,125,105,.08);outline:0}
+.persian-date-time-picker .rmdp-wrapper{font-family:IRANYekan,Tahoma,sans-serif;direction:rtl}
+.persian-date-time-picker .rmdp-calendar{font-family:IRANYekan,Tahoma,sans-serif}
+.persian-date-time-picker .rmdp-day.rmdp-selected span:not(.highlight){background:var(--green)}
+.persian-date-time-picker .rmdp-time-picker input{font-family:IRANYekan,Tahoma,sans-serif}
+.persian-date-time-picker .rmdp-arrow{border-color:var(--green)}
