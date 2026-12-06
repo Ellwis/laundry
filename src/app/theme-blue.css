@@ -630,7 +630,7 @@ table tbody tr { border-color: #e2eaf5; }
     z-index: 0;
     inset: 0;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 500' preserveAspectRatio='none'%3E%3Cpath d='M30 86 C100 130 100 205 70 250 S0 370 40 414' fill='none' stroke='%2393c5fd' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 500' preserveAspectRatio='none'%3E%3Cpath d='M30 86 C100 130 100 205 70 250 S0 370 40 414' fill='none' stroke='%2393c5fd' stroke-width='1.5' stroke-dasharray='5 7' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-size: 100% 100%;
   }
