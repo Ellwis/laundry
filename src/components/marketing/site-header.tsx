@@ -100,7 +100,7 @@ export function SiteHeader() {
           ) : (
             <Link className="btn btn-outline btn-sm" href="/login"><UserRound size={17} /> ورود</Link>
           ))}
-          <Link className="btn btn-primary btn-sm" href={user ? '/prices' : '/register'}>
+          <Link className="btn btn-primary btn-sm" href="/prices">
             ثبت سفارش
           </Link>
         </div>
@@ -134,7 +134,7 @@ export function SiteHeader() {
             </nav>
             <div className="mobile-menu-actions">
               {!isLoading && <Link className="btn btn-outline" href={user ? (user.role === 'ADMIN' ? '/admin' : '/dashboard') : '/login'} onClick={() => setIsMobileMenuOpen(false)}><UserRound size={17} /> {user ? 'حساب کاربری' : 'ورود'}</Link>}
-              <Link className="btn btn-primary" href={user ? '/prices' : '/register'} onClick={() => setIsMobileMenuOpen(false)}>ثبت سفارش</Link>
+              <Link className="btn btn-primary" href="/prices" onClick={() => setIsMobileMenuOpen(false)}>ثبت سفارش</Link>
               {user && <button className="btn btn-outline" type="button" onClick={handleLogout} disabled={isLoggingOut}><LogOut size={17} /> {isLoggingOut ? 'در حال خروج...' : 'خروج'}</button>}
             </div>
           </aside>

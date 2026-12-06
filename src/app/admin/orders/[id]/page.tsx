@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { AdminOrderStatus } from '@/components/admin/admin-order-status';
+import { AdminOrderProgress } from '@/components/admin/admin-order-progress';
 import { QuotePriceForm } from '@/components/admin/quote-price-form';
 import { StatusBadge } from '@/components/dashboard/status-badge';
 import { getSessionUser } from '@/lib/server/auth';
@@ -40,13 +41,15 @@ export default async function AdminOrderDetailsPage({ params }: { params: Promis
       <div className="container">
         <div className="page-heading page-heading--order">
           <div>
-            <Link href="/admin" className="back-link"><ArrowRight size={16} /> بازگشت به مدیریت</Link>
+            <Link href="/admin/orders" className="back-link"><ArrowRight size={16} /> بازگشت به همه سفارش‌ها</Link>
             <span>شماره سفارش <b dir="ltr">{order.orderNumber}</b></span>
             <h1>جزئیات سفارش</h1>
             <p>{order.user.firstName} {order.user.lastName} · <span dir="ltr">{order.user.phone}</span></p>
           </div>
           <StatusBadge status={order.status} />
         </div>
+
+        <AdminOrderProgress status={order.status} />
 
         <div className="admin-order-layout">
           <div className="order-details-main">

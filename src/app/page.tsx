@@ -37,8 +37,8 @@ export default function HomePage() {
               <h1>خشکشویی لباس‌ها،<br /><em>بدون رفت‌وآمد</em></h1>
               <p>لباس‌ها و خدمات موردنیازت را انتخاب کن، نشانی و زمان دریافت را ثبت کن. برای هماهنگی دریافت و تحویل، با تو در ارتباط می‌مانیم.</p>
               <div className="hero-actions">
-                <Link href="/register" className="btn btn-primary btn-lg">ثبت سفارش <ArrowLeft size={18} /></Link>
-                <Link href="/prices" className="btn btn-outline btn-lg">دیدن قیمت‌ها</Link>
+                <Link href="/prices" className="btn btn-primary btn-lg">ثبت سفارش <ArrowLeft size={18} /></Link>
+                <Link href="#services" className="btn btn-outline btn-lg">مشاهده خدمات</Link>
               </div>
               <div className="hero-points">
                 <span><CheckCircle2 size={16} /> مشاهده قیمت خدمات</span>
@@ -71,7 +71,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section container">
+        <section className="section container" id="services">
           <div className="section-heading">
             <span className="eyebrow">خدمات آدرینا</span>
             <h2>برای لباس‌هایت چه کاری انجام می‌دهیم؟</h2>

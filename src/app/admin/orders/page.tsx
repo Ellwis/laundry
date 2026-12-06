@@ -19,7 +19,7 @@ export default async function AdminOrdersPage() {
   return <>
 
     <main className="dashboard-main"><div className="container">
-      <div className="page-heading">
+      <div className="page-heading admin-page-heading">
         <div><span className="eyebrow">مدیریت عملیات</span><h1>همه سفارش‌ها</h1><p>فهرست کامل سفارش‌های مشتریان آدرینا.</p></div>
         <Link href="/admin" className="btn btn-outline"><ArrowRight size={16} /> بازگشت به مدیریت</Link>
       </div>
