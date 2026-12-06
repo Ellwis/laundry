@@ -1,8 +1,6 @@
 import {redirect} from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, BarChart3, CreditCard, Package, UsersRound } from 'lucide-react';
-import {SiteHeader} from '@/components/marketing/site-header';
-import {SiteFooter} from '@/components/marketing/site-footer';
 import {AdminOrderStatus} from '@/components/admin/admin-order-status';
 import {getSessionUser} from '@/lib/server/auth';
 import {prisma} from '@/lib/prisma';
@@ -31,7 +29,7 @@ export default async function AdminPage() {
         where: {paymentStatus: 'PAID'},
         _sum: {total: true}
     }), prisma.payment.count({ where: { method: 'CARD_TO_CARD', status: 'AWAITING_REVIEW' } })]);
-    return <><SiteHeader/>
+    return <>
         <main className="dashboard-main">
             <div className="container">
                 <div className="dashboard-welcome">
@@ -60,5 +58,5 @@ export default async function AdminPage() {
                 </section>
             </div>
         </main>
-        <SiteFooter/></>;
+        </>;
 }

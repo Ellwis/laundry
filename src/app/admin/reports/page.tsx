@@ -1,7 +1,5 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { SiteHeader } from '@/components/marketing/site-header';
-import { SiteFooter } from '@/components/marketing/site-footer';
 import { ArrowRight } from 'lucide-react';
 import { getSessionUser } from '@/lib/server/auth';
 import { prisma } from '@/lib/prisma';
@@ -18,14 +16,16 @@ export default async function AdminReportsPage() {
   if (user.role !== 'ADMIN') redirect('/dashboard');
   const now = new Date();
   const start = new Date(now.getFullYear(), now.getMonth() - 5, 1);
-  const [orders, activeServices] = await Promise.all([
-    prisma.order.findMany({ where: { createdAt: { gte: start } }, select: { status: true, paymentStatus: true, total: true, createdAt: true, items: { select: { quantity: true, service: { select: { name: true } } } } } }),
+  const [orders, approvedPayments, activeServices] = await Promise.all([
+    prisma.order.findMany({ where: { createdAt: { gte: start } }, select: { status: true, createdAt: true, items: { select: { quantity: true, service: { select: { name: true } } } } } }),
+    prisma.payment.findMany({ where: { status: 'APPROVED', createdAt: { gte: start } }, select: { amount: true, createdAt: true } }),
     prisma.service.count({ where: { isActive: true } }),
   ]);
   const monthly = Array.from({ length: 6 }, (_, index) => {
     const date = new Date(now.getFullYear(), now.getMonth() - 5 + index, 1);
     const inMonth = orders.filter(order => order.createdAt.getFullYear() === date.getFullYear() && order.createdAt.getMonth() === date.getMonth());
-    return { label: persianMonthLabel(date), orders: inMonth.length, revenue: inMonth.filter(order => order.paymentStatus === 'PAID').reduce((sum, order) => sum + order.total, 0) };
+    const paidInMonth = approvedPayments.filter(payment => payment.createdAt.getFullYear() === date.getFullYear() && payment.createdAt.getMonth() === date.getMonth());
+    return { label: persianMonthLabel(date), orders: inMonth.length, revenue: paidInMonth.reduce((sum, payment) => sum + payment.amount, 0) };
   });
   const statusCounts = new Map<string, number>();
   const serviceCounts = new Map<string, number>();
@@ -35,8 +35,8 @@ export default async function AdminReportsPage() {
   }
   const statuses = [...statusCounts].map(([key, value]) => ({ label: statusLabels[key] ?? key, value })).sort((a, b) => b.value - a.value);
   const topServices = [...serviceCounts].map(([label, value]) => ({ label, value })).sort((a, b) => b.value - a.value).slice(0, 6);
-  return <><SiteHeader/><main className="dashboard-main"><div className="container">
+  return <><main className="dashboard-main"><div className="container">
     <div className="dashboard-welcome"><div><span className="eyebrow">گزارش عملکرد</span><h1>داشبورد گزارشات</h1><p>نمای کلی سفارش‌ها و درآمد شش ماه اخیر.</p></div><Link href="/admin" className="btn btn-outline"><ArrowRight size={16}/> بازگشت به پنل</Link></div>
     <AdminReportsCharts monthly={monthly} statuses={statuses} topServices={topServices} totalOrders={orders.length} totalRevenue={monthly.reduce((sum, item) => sum + item.revenue, 0)} activeServices={activeServices}/>
-  </div></main><SiteFooter/></>;
+  </div></main></>;
 }

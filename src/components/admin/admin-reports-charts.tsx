@@ -4,7 +4,7 @@ type MonthlyPoint = { label: string; orders: number; revenue: number };
 type NamedValue = { label: string; value: number };
 type Props = { monthly: MonthlyPoint[]; statuses: NamedValue[]; topServices: NamedValue[]; totalOrders: number; totalRevenue: number; activeServices: number };
 const numberFa = (value: number) => new Intl.NumberFormat('fa-IR').format(value);
-const tomanShort = (value: number) => value >= 1_000_000 ? `${numberFa(Math.round(value / 1_000_000))} م` : `${numberFa(Math.round(value / 1000))} هز`;
+const tomanShort = (value: number) => value >= 1_000_000 ? `${numberFa(Number((value / 1_000_000).toFixed(1)))} م` : value >= 1_000 ? `${numberFa(Number((value / 1_000).toFixed(1)))} هز` : numberFa(value);
 
 export function AdminReportsCharts({ monthly, statuses, topServices, totalOrders, totalRevenue, activeServices }: Props) {
   const maxOrders = Math.max(1, ...monthly.map(point => point.orders));
@@ -16,7 +16,7 @@ export function AdminReportsCharts({ monthly, statuses, topServices, totalOrders
   return <div className="admin-reports">
     <div className="dashboard-stats admin-dashboard-stats admin-report-stats">
       <article><span>کل سفارش‌های ۶ ماه اخیر</span><b>{numberFa(totalOrders)}</b></article>
-      <article><span>درآمد پرداخت‌شده ۶ ماه اخیر</span><b>{tomanShort(totalRevenue)} تومان</b></article>
+      <article><span>درآمد پرداخت‌شده ۶ ماه اخیر</span><b title={`${numberFa(totalRevenue)} تومان`}>{tomanShort(totalRevenue)} تومان</b></article>
       <article><span>خدمات فعال</span><b>{numberFa(activeServices)}</b></article>
     </div>
     <div className="admin-report-grid">

@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
-import { SiteHeader } from '@/components/marketing/site-header';
-import { SiteFooter } from '@/components/marketing/site-footer';
 import { getSessionUser } from '@/lib/server/auth';
 import { prisma } from '@/lib/prisma';
 
@@ -28,7 +26,7 @@ export default async function AdminUsersPage() {
   });
 
   return <>
-    <SiteHeader />
+
     <main className="dashboard-main"><div className="container">
       <div className="page-heading">
         <div><span className="eyebrow">مدیریت مشتریان</span><h1>کاربران آدرینا</h1><p>فهرست مشتریان و تعداد سفارش‌های ثبت‌شده.</p></div>
@@ -51,6 +49,6 @@ export default async function AdminUsersPage() {
           </div>}
       </section>
     </div></main>
-    <SiteFooter />
+
   </>;
 }

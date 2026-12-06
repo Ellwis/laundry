@@ -1,8 +1,6 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
-import { SiteHeader } from '@/components/marketing/site-header';
-import { SiteFooter } from '@/components/marketing/site-footer';
 import { AdminOrderStatus } from '@/components/admin/admin-order-status';
 import { QuotePriceForm } from '@/components/admin/quote-price-form';
 import { StatusBadge } from '@/components/dashboard/status-badge';
@@ -37,7 +35,7 @@ export default async function AdminOrderDetailsPage({ params }: { params: Promis
   if (!order) notFound();
 
   return <>
-    <SiteHeader />
+
     <main className="dashboard-main">
       <div className="container">
         <div className="page-heading page-heading--order">
@@ -95,6 +93,6 @@ export default async function AdminOrderDetailsPage({ params }: { params: Promis
         </div>
       </div>
     </main>
-    <SiteFooter />
+
   </>;
 }

@@ -1,7 +1,5 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { SiteHeader } from '@/components/marketing/site-header';
-import { SiteFooter } from '@/components/marketing/site-footer';
 import { PaymentReviewActions } from '@/components/admin/payment-review-actions';
 import { getSessionUser } from '@/lib/server/auth';
 import { prisma } from '@/lib/prisma';
@@ -19,7 +17,7 @@ export default async function AdminPaymentsPage() {
     orderBy: { createdAt: 'desc' },
   });
   return <>
-    <SiteHeader />
+
     <main className="dashboard-main"><div className="container">
       <div className="page-heading"><div><span className="eyebrow">امور مالی</span><h1>پرداخت‌ها</h1><p>رسیدهای کارت‌به‌کارت و تراکنش‌های زرین‌پال.</p></div></div>
       <div className="payment-review-list">
@@ -40,6 +38,6 @@ export default async function AdminPaymentsPage() {
         </article>)}
       </div>
     </div></main>
-    <SiteFooter />
+
   </>;
 }
