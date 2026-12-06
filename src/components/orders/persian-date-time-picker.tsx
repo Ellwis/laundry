@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import DatePicker from 'react-multi-date-picker';
-import TimePicker from 'react-multi-date-picker/plugins/time_picker';
 import DateObject from 'react-date-object';
 import persian from 'react-date-object/calendars/persian';
 import persianFa from 'react-date-object/locales/persian_fa';
@@ -37,14 +36,12 @@ export function PersianDateTimePicker({ value, onChange }: PersianDateTimePicker
       digits={persianDigits}
       format="YYYY/MM/DD HH:mm"
       minDate={minDate}
-      plugins={[<TimePicker key="time-picker" position="bottom" hideSeconds />]}
       calendarPosition="bottom-right"
       inputClass="persian-date-time-input"
       containerClassName="persian-date-time-picker"
       placeholder="انتخاب تاریخ و ساعت (شمسی)"
       required
       editable={false}
-      formatMonth={(month) => month}
     />
   );
 }

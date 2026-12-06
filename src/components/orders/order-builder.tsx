@@ -213,7 +213,6 @@ export function OrderBuilder() {
         <div className="catalog-empty">
           <WashingMachine size={34} />
           <b>هنوز موردی برای نمایش ثبت نشده است.</b>
-          <span>پس از اجرای دستور Seed، فهرست کامل لباس‌ها اینجا نمایش داده می‌شود.</span>
         </div>
       ) : (
         <div className="order-builder">

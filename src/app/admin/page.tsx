@@ -1,4 +1,6 @@
 import {redirect} from 'next/navigation';
+import Link from 'next/link';
+import { BarChart3, Package } from 'lucide-react';
 import {SiteHeader} from '@/components/marketing/site-header';
 import {SiteFooter} from '@/components/marketing/site-footer';
 import {AdminOrderStatus} from '@/components/admin/admin-order-status';
@@ -36,6 +38,7 @@ export default async function AdminPage() {
                     <div><span className="eyebrow">مدیریت لاندری</span><h1>پنل مدیریت</h1><p>مدیریت سفارش‌ها و مشاهده
                         وضعیت عملیات.</p></div>
                 </div>
+                <div className="admin-quick-links"><Link className="btn btn-outline" href="/admin/services"><Package size={17}/> مدیریت خدمات</Link><Link className="btn btn-outline" href="/admin/reports"><BarChart3 size={17}/> داشبورد گزارشات</Link></div>
                 <div className="dashboard-stats admin-dashboard-stats">
                     <article><span>کل سفارش‌ها</span><b>{orders.length.toLocaleString('fa-IR')}</b></article>
                     <article><span>مشتریان</span><b>{customers.toLocaleString('fa-IR')}</b></article>
