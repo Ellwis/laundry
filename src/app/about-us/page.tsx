@@ -1,6 +1,42 @@
 import type { Metadata } from 'next';
-import { ShieldCheck, HeartHandshake, Sparkles } from 'lucide-react';
+import { ClipboardList, MapPin, UserRound } from 'lucide-react';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { SiteFooter } from '@/components/marketing/site-footer';
-export const metadata:Metadata={title:'درباره آدرینا لاندری',description:'آشنایی با خدمات و رویکرد آدرینا لاندری در مراقبت از لباس‌ها.'};
-export default function AboutPage(){return <><SiteHeader/><main className="inner-page container marketing-cards-centered"><div className="section-heading"><span className="eyebrow">درباره ما</span><h1>مراقبت از لباس، با خیال آسوده</h1><p>هدف ما ساده‌کردن تجربه خشکشویی و شست‌وشوی لباس است؛ از ثبت سفارش تا دریافت و تحویل درب منزل.</p></div><div className="service-grid service-grid-large"><article className="service-card"><span className="service-icon"><ShieldCheck/></span><h3>کیفیت و دقت</h3><p>هر لباس با توجه به جنس پارچه و نوع خدمات انتخاب‌شده بررسی و رسیدگی می‌شود.</p></article><article className="service-card"><span className="service-icon"><HeartHandshake/></span><h3>راحتی مشتری</h3><p>فرآیند ثبت سفارش و هماهنگی دریافت و تحویل به‌صورت آنلاین انجام می‌شود.</p></article><article className="service-card"><span className="service-icon"><Sparkles/></span><h3>تجربه بهتر</h3><p>قیمت‌ها و وضعیت سفارش در حساب کاربری قابل مشاهده و پیگیری هستند.</p></article></div></main><SiteFooter/></>}
+
+export const metadata: Metadata = {
+  title: 'درباره آدرینا لاندری',
+  description: 'با روش ثبت سفارش، دریافت لباس و پیگیری خدمات خشکشویی آنلاین آدرینا آشنا شوید.',
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="inner-page container marketing-cards-centered">
+        <div className="section-heading">
+          <span className="eyebrow">درباره آدرینا</span>
+          <h1>خشکشویی را از خانه سفارش بده</h1>
+          <p>در آدرینا می‌توانی لباس‌ها و خدمات موردنیازت را آنلاین انتخاب کنی. نشانی و زمان دریافت را ثبت می‌کنی و ادامه سفارش را از حساب کاربری دنبال می‌کنی.</p>
+        </div>
+        <div className="service-grid service-grid-large">
+          <article className="service-card">
+            <span className="service-icon"><ClipboardList /></span>
+            <h3>انتخاب پیش از سفارش</h3>
+            <p>فهرست لباس‌ها و قیمت خدمات مشخص را می‌بینی. هزینه این موارد بعد از بررسی لباس اعلام می‌شود.</p>
+          </article>
+          <article className="service-card">
+            <span className="service-icon"><MapPin /></span>
+            <h3>ثبت نشانی و زمان دریافت</h3>
+            <p>نشانی موردنظرت را وارد کن و زمان دریافت لباس‌ها را در فرم سفارش انتخاب کن.</p>
+          </article>
+          <article className="service-card">
+            <span className="service-icon"><UserRound /></span>
+            <h3>پیگیری از حساب کاربری</h3>
+            <p>بعد از ثبت سفارش، می‌توانی جزئیات و وضعیت آن را در حساب کاربری ببینی.</p>
+          </article>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

@@ -185,12 +185,12 @@ export function OrderBuilder() {
     <div className="prices-page">
       <div className="prices-intro">
         <span className="eyebrow">لیست خدمات و قیمت‌ها</span>
-        <h1>لباس‌هایت را انتخاب کن</h1>
-        <p>تعداد هر مورد را مشخص کن؛ مبلغ سفارش به‌صورت خودکار محاسبه می‌شود.</p>
+        <h1>لباس‌ها و خدمات موردنظرت را انتخاب کن</h1>
+        <p>تعداد هر مورد را وارد کن؛ جمع اقلامی که قیمت مشخص دارند همین‌جا حساب می‌شود.</p>
         <div className="prices-intro-meta">
-          <span><Check size={15} /> قیمت شفاف و مشخص</span>
-          <span><Check size={15} /> انتخاب تعداد دلخواه</span>
-          <span><Check size={15} /> محاسبه لحظه‌ای سفارش</span>
+          <span><Check size={15} /> نمایش قیمت اقلام مشخص</span>
+          <span><Check size={15} /> انتخاب تعداد لباس‌ها</span>
+          <span><Check size={15} /> محاسبه جمع سفارش</span>
         </div>
       </div>
 
@@ -212,7 +212,7 @@ export function OrderBuilder() {
       {services.length === 0 ? (
         <div className="catalog-empty">
           <WashingMachine size={34} />
-          <b>هنوز موردی برای نمایش ثبت نشده است.</b>
+          <b>فعلاً خدمتی برای انتخاب وجود ندارد.</b>
         </div>
       ) : (
         <div className="order-builder">
@@ -287,11 +287,11 @@ export function OrderBuilder() {
               <ShoppingBag />
               <div>
                 <b>خلاصه سفارش</b>
-                <small>{selected.length.toLocaleString('fa-IR')} نوع مورد انتخاب شده</small>
+                <small>{selected.length.toLocaleString('fa-IR')} نوع لباس یا خدمت انتخاب شده</small>
               </div>
             </div>
             {selected.length === 0 ? (
-              <p className="summary-empty">هنوز موردی انتخاب نکرده‌ای.</p>
+              <p className="summary-empty">هنوز لباسی انتخاب نکرده‌ای.</p>
             ) : (
               <div className="summary-lines">
                 {selected.map(({ service, quantity }) => (
@@ -310,7 +310,7 @@ export function OrderBuilder() {
             <div className="summary-grand"><span>مبلغ تقریبی</span><b>{toman(subtotal)}</b></div>
             {!user && (
               <div className="login-hint">
-                برای ثبت نهایی سفارش باید وارد حساب شوی. <Link href="/login">ورود / ثبت‌نام</Link>
+                برای ثبت سفارش، اول وارد حساب کاربری‌ات شو. <Link href="/login">ورود به حساب</Link>
               </div>
             )}
             <form onSubmit={submit} className="order-form">
@@ -344,7 +344,7 @@ export function OrderBuilder() {
               </button>
             </form>
             <p className="summary-note">
-              قیمت موارد دارای استعلام و هزینه دریافت و تحویل، پس از بررسی و هماهنگی نهایی می‌شود.
+              قیمت خدماتی که نیاز به بررسی دارند و هزینه دریافت و تحویل، بعد از بررسی و هماهنگی اعلام می‌شود.
             </p>
           </aside>
         </div>

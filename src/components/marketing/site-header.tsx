@@ -81,7 +81,7 @@ export function SiteHeader() {
           <Link href="/services">خدمات</Link>
           <Link href="/prices">قیمت‌ها</Link>
           <Link href="/about-us">درباره ما</Link>
-          <Link href="/blog">مجله لاندری</Link>
+          <Link href="/blog">مجله آدرینا</Link>
           <Link href="/#contact">تماس با ما</Link>
         </nav>
         <div className="header-actions">
@@ -124,7 +124,7 @@ export function SiteHeader() {
               <Link href="/services" onClick={() => setIsMobileMenuOpen(false)}>خدمات</Link>
               <Link href="/prices" onClick={() => setIsMobileMenuOpen(false)}>قیمت‌ها</Link>
               <Link href="/about-us" onClick={() => setIsMobileMenuOpen(false)}>درباره ما</Link>
-              <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)}>مجله لاندری</Link>
+              <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)}>مجله آدرینا</Link>
               <Link href="/#contact" onClick={() => setIsMobileMenuOpen(false)}>تماس با ما</Link>
             </nav>
             <div className="mobile-menu-actions">

@@ -3,6 +3,45 @@ import Link from 'next/link';
 import { Shirt, Droplets, Scissors, Wind, Palette, BedDouble, ArrowLeft } from 'lucide-react';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { SiteFooter } from '@/components/marketing/site-footer';
-export const metadata:Metadata={title:'خدمات خشکشویی و لباسشویی',description:'خدمات خشکشویی، لکه‌بری، خیاطی، اتوکشی و رنگرزی آدرینا لاندری.'};
-const items=[['خشکشویی', 'شست‌وشوی تخصصی لباس‌های رسمی، مجلسی و حساس با مواد استاندارد و دستگاه‌های حرفه‌ای.',Shirt],['لکه‌بری تخصصی','پاک‌کردن لکه‌های چربی، جوهر، رنگ و لکه‌های سخت با روش متناسب با جنس پارچه.',Droplets],['خیاطی و تعمیر لباس','کوتاهی، تنگ و گشاد کردن، تعمیر و اصلاح لباس با دقت بالا.',Scissors],['اتوکشی','اتوکشی اصولی با تجهیزات بخار صنعتی، بدون برق‌افتادگی یا آسیب به پارچه.',Wind],['رنگرزی','نوسازی و اصلاح رنگ لباس با مواد باکیفیت و ماندگار.',Palette],['پتو و منسوجات خانگی','شست‌وشوی پتو، ملحفه و منسوجات حجیم با تجهیزات مناسب.',BedDouble]] as const;
-export default function ServicesPage(){return <><SiteHeader/><main className="inner-page container marketing-cards-centered"><div className="section-heading"><span className="eyebrow">خدمات آدرینا لاندری</span><h1>مراقبت حرفه‌ای از لباس‌هایت</h1><p>از شست‌وشوی روزمره تا رسیدگی تخصصی به لباس‌های حساس، همه‌چیز را به ما بسپار.</p></div><div className="service-grid service-grid-large">{items.map(([title,text,Icon])=><article className="service-card" key={title}><span className="service-icon"><Icon size={25}/></span><h3>{title}</h3><p>{text}</p></article>)}</div><div className="center-action"><Link className="btn btn-primary btn-lg" href="/prices">مشاهده قیمت‌ها و ثبت سفارش <ArrowLeft size={18}/></Link></div></main><SiteFooter/></>}
+
+export const metadata: Metadata = {
+  title: 'خدمات خشکشویی آدرینا | لکه‌بری، اتوکشی و خیاطی',
+  description: 'خدمات خشکشویی لباس، لکه‌بری، اتوکشی، خیاطی و شست‌وشوی پتو و منسوجات خانگی در آدرینا لاندری.',
+};
+
+const items = [
+  ['خشکشویی لباس', 'برای لباس‌هایی مثل پیراهن، شلوار، کت‌وشلوار، بافت و کاپشن. روش رسیدگی با توجه به نوع لباس انتخاب می‌شود.', Shirt],
+  ['لکه‌بری', 'برای لکه‌های چربی، جوهر و لکه‌هایی که با شست‌وشوی معمولی پاک نشده‌اند. هزینه پس از بررسی لباس اعلام می‌شود.', Droplets],
+  ['خیاطی و تعمیر لباس', 'کوتاهی، تنگ یا گشاد کردن و تعمیر بخش‌های آسیب‌دیده لباس.', Scissors],
+  ['اتوکشی', 'برای مرتب‌کردن لباس‌ها پس از شست‌وشو. هزینه با توجه به نوع لباس مشخص می‌شود.', Wind],
+  ['رنگرزی', 'برای تغییر یا ترمیم رنگ لباس؛ امکان انجام کار و هزینه آن پس از بررسی مشخص می‌شود.', Palette],
+  ['پتو و منسوجات خانه', 'شست‌وشوی پتو، روتختی، ملحفه و روبالشی. لباس یا وسیله موردنظرت را از فهرست قیمت‌ها انتخاب کن.', BedDouble],
+] as const;
+
+export default function ServicesPage() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="inner-page container marketing-cards-centered">
+        <div className="section-heading">
+          <span className="eyebrow">خدمات آدرینا</span>
+          <h1>خدمات خشکشویی و رسیدگی به لباس‌ها</h1>
+          <p>نوع لباس یا خدمتی را که لازم داری پیدا کن. برای بعضی خدمات، هزینه بعد از بررسی لباس اعلام می‌شود.</p>
+        </div>
+        <div className="service-grid service-grid-large">
+          {items.map(([title, text, Icon]) => (
+            <article className="service-card" key={title}>
+              <span className="service-icon"><Icon size={25} /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="center-action">
+          <Link className="btn btn-primary btn-lg" href="/prices">دیدن قیمت‌ها و ثبت سفارش <ArrowLeft size={18} /></Link>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
